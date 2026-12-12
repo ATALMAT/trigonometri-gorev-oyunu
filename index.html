@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ATAL Matematik">
+<title>Operasyon Trigon · ATAL Matematik</title>
+<style>
+:root{--navy:#1b1f45;--ink:#1e2440;--mut:#66708a;--bg1:#e8f0ff;--bg2:#f6f2ff;--card:#fff;--line:#dfe5f2;--acc:#ff9f1c;--blue:#2f6fed;--red:#e5484d;--green:#12a150;--vio:#7c3aed}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg2) linear-gradient(180deg,var(--bg1),var(--bg2)) no-repeat;min-height:100vh;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:16px}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--navy);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
+.atal{background:var(--acc);color:var(--navy);font-weight:900;letter-spacing:1px;padding:4px 10px;border-radius:8px;font-size:15px}
+h1{margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1 b{color:var(--acc)}
+.hud{display:flex;gap:6px;align-items:center}
+.pill{background:rgba(255,255,255,.13);border-radius:20px;padding:6px 11px;font-weight:700;font-size:14px;white-space:nowrap}
+.hbtn{background:rgba(255,255,255,.13);color:#fff;border:0;border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.24)}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 0 #e1e7f3}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer;background:#eef2fb;color:var(--ink);box-shadow:0 3px 0 #d3dbec;transition:transform .06s;font-family:inherit}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d3dbec}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 3px 0 #1d4fbf}
+.btn.go{background:var(--acc);color:var(--navy);box-shadow:0 3px 0 #cf7a00}
+.btn.ok{background:var(--green);color:#fff;box-shadow:0 3px 0 #0a7438}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[hidden]{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.row.c{justify-content:center}
+.g2c{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+.g2c.even{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.g2c,.g2c.even{grid-template-columns:1fr}}
+.cv{width:100%;display:block;border-radius:12px;touch-action:none;background:#fff}
+.cv.sq{aspect-ratio:1/1;max-height:560px}
+.cv.wide{aspect-ratio:16/9}
+.cv.wide2{aspect-ratio:16/8}
+.hint{color:var(--mut);font-size:13.5px;margin-top:8px}
+.c{text-align:center}
+.lab{font-size:12.5px;font-weight:800;letter-spacing:.6px;color:#c56d00;text-transform:uppercase}
+.target{font-size:46px;font-weight:900;margin:4px 0 6px;color:var(--navy)}
+.read{font-size:17px;margin:6px 0}
+.q{font-size:18px;font-weight:700;margin:8px 0;line-height:1.4}
+.fb{margin-top:10px;border-radius:12px;padding:0;line-height:1.5;font-size:15.5px}
+.fb.ok{background:#e7f8ee;border:2px solid #8fdcb0;padding:10px 12px}
+.fb.no{background:#fff0f0;border:2px solid #f3b1b3;padding:10px 12px}
+.fb.info{background:#eef3ff;border:2px solid #b9cbf7;padding:10px 12px}
+.tag{display:inline-block;background:#efe9ff;color:var(--vio);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800;margin-left:6px;letter-spacing:0;text-transform:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #e1e7f3;font-family:inherit;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:#9db6f5}
+.opt.right{border-color:var(--green);background:#e7f8ee}
+.opt.wrong{border-color:var(--red);background:#fff0f0}
+.opt:disabled{cursor:default}
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ptop h2{margin:0;font-size:22px;flex:1;min-width:200px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-weight:800;font-size:14px}
+.hq{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.hqi{font-size:34px;line-height:1}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.5;flex:1;box-shadow:0 3px 0 #e1e7f3}
+.brief{max-width:760px;margin:0 auto}
+.brief h3{margin:6px 0 2px;font-size:26px}
+.brief .kz{color:var(--mut);margin:0 0 10px}
+.brief li{margin:7px 0;line-height:1.5}
+.vals{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:17px;margin:10px 0;background:#f7f9ff;border-radius:12px;padding:10px 12px}
+.vals b{font-variant-numeric:tabular-nums}
+.sgcard{font-size:52px;font-weight:900;text-align:center;margin:18px 0 10px;color:var(--navy);min-height:70px}
+.tbar{height:12px;background:#eef1f8;border-radius:8px;overflow:hidden;margin:6px 0}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#12a150,#ffd166,#e5484d);transform-origin:left}
+.btn.big{font-size:22px;padding:16px 26px;min-width:160px}
+.btn.pos{background:#12a150;color:#fff;box-shadow:0 4px 0 #0a7438}
+.btn.neg{background:#e5484d;color:#fff;box-shadow:0 4px 0 #a92c31}
+.castle{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.castle span{width:26px;height:18px;border-radius:4px;background:#e9edf6;border:1px solid #d5dcec}
+.castle span.g{background:#7fd6a3;border-color:#3fb877}
+.castle span.r{background:#f5a3a6;border-color:#e5484d}
+.slrow{display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;margin:8px 0;font-size:14.5px}
+.slrow input{width:100%;accent-color:var(--blue)}
+.slrow b{text-align:right;font-variant-numeric:tabular-nums}
+.formula{font-size:20px;font-weight:800;margin:8px 0;color:#1d4fbf}
+.mut{color:var(--mut)}
+.fld{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.fld .fl{font-weight:800;margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--ink)}
+.chip.right{border-color:var(--green);background:#e7f8ee}
+.chip.wrong{border-color:var(--red);background:#fff0f0}
+.chip:disabled{cursor:default}
+.fx{font-size:14.5px;margin-top:6px;line-height:1.45}
+.fname{font-size:24px;font-weight:900;color:var(--navy);margin:4px 0}
+.found{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;min-height:34px}
+.found span{background:#e7f8ee;border:1px solid #8fdcb0;border-radius:8px;padding:4px 10px;font-weight:800}
+.steps{margin:8px 0;padding-left:20px;line-height:1.55}
+.mbtns{display:flex;gap:6px;flex-wrap:wrap}
+.mbtns .chip.on{border-color:var(--blue);background:#e9f0ff}
+/* map */
+.welcome{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.welcome .bubble{min-width:240px}
+.prog{height:12px;background:#e9edf6;border-radius:8px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ffd166)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.mgrid{grid-template-columns:1fr}}
+.mis{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 #e1e7f3;transition:transform .1s}
+.mis:hover{transform:translateY(-3px)}
+.mis .no{font-size:12px;font-weight:900;color:#c56d00;letter-spacing:.6px}
+.mis .ic{font-size:38px;margin:4px 0}
+.mis h3{margin:2px 0 4px;font-size:18px}
+.mis p{margin:0;color:var(--mut);font-size:13.5px;min-height:36px}
+.mis .st{margin-top:8px;font-size:20px;letter-spacing:2px}
+.mis .sc{position:absolute;top:12px;right:12px;font-weight:900;color:var(--green)}
+.mis.lock{opacity:.55;cursor:not-allowed;background:#f5f6fa}
+.mis.final{border-color:#ffcf85;background:linear-gradient(160deg,#fff,#fff6e6)}
+.mis.done{border-color:#8fdcb0}
+/* login */
+.login{max-width:560px;margin:30px auto}
+.login h2{margin:0 0 6px;font-size:28px}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+input.t,textarea.t{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+input.t:focus,textarea.t:focus{outline:none;border-color:#9db6f5}
+.agents{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* report */
+table.r{border-collapse:collapse;width:100%;font-size:15px}
+table.r th,table.r td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.r th{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.tblw{overflow-x:auto}
+pre.txt{white-space:pre-wrap;background:#f7f9ff;border-radius:10px;padding:10px;font-size:13px;word-break:break-all}
+.ok-t{color:var(--green);font-weight:800}.no-t{color:var(--red);font-weight:800}
+.link{word-break:break-all;background:#f7f9ff;border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:13px;margin:10px 0}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:18px 12px 26px}
+footer b{color:#c56d00}
+footer a{color:var(--blue)}
+.modal{position:fixed;inset:0;background:rgba(20,24,50,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:20px;padding:22px;max-width:520px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.mbox.l{text-align:left;max-width:680px}
+.wst{font-size:54px;letter-spacing:6px}
+.wst span{display:inline-block;transform:scale(0);animation:pop .4s forwards}
+.wst span.off{filter:grayscale(1);opacity:.35}
+@keyframes pop{to{transform:scale(1)}}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;background:transparent;border-radius:0}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;transition:.25s;z-index:70;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.shake{animation:shk .35s}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media(max-width:640px){header{padding:8px 10px}h1{font-size:15px}.hud{gap:4px}.hud .lbl{display:none}.pill,.hbtn{padding:5px 7px;font-size:13px}#bFull,#hAg,#hPt{display:none}h1{font-size:14px}.target{font-size:38px}.slrow{grid-template-columns:1fr 70px}.slrow span{grid-column:1/3}.btn.big{min-width:130px;font-size:19px;padding:14px 16px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="atal">ATAL</span><h1>Operasyon <b>Trigon</b></h1></div>
+  <div class="hud">
+    <span class="pill" id="hAg">🕵️ —</span>
+    <span class="pill" id="hPt">🎯 0</span>
+    <span class="pill" id="hSt">⭐ 0/24</span>
+    <button class="hbtn" id="bMap" title="Görev haritası">🗺️<span class="lbl"> Harita</span></button>
+    <button class="hbtn" id="bRep" title="Görev raporu">📋<span class="lbl"> Rapor</span></button>
+    <button class="hbtn" id="bSnd" title="Ses">🔊</button>
+    <button class="hbtn" id="bFull" title="Tam ekran">⛶</button>
+  </div>
+</header>
+<main>
+  <section class="view" id="vLogin">
+    <div class="card login">
+      <div class="lab">ATAL Matematik · 11. sınıf trigonometri</div>
+      <h2>🕵️ Operasyon Trigon</h2>
+      <p class="mut">Merkez seni 8 göreve çağırıyor! Birim çemberden grafiklere, dönüşümlerden denklemlere kadar her görevde bir trigonometri sırrını çözeceksin. Görevleri bitirince <b>görev raporunu</b> öğretmenine gönder.</p>
+      <div id="lgOg"></div>
+      <label class="f" for="lgN">Ad Soyad</label><input class="t" id="lgN" maxlength="40" autocomplete="name">
+      <div class="g2c even" style="gap:10px">
+        <div><label class="f" for="lgC">Sınıf / Şube</label><input class="t" id="lgC" maxlength="10" placeholder="11-A"></div>
+        <div><label class="f" for="lgNo">Okul No</label><input class="t" id="lgNo" maxlength="8" inputmode="numeric"></div>
+      </div>
+      <div class="row"><button class="btn go" id="lgGo">Göreve başla ▶</button></div>
+      <div class="fb" id="lgFb"></div>
+      <div id="lgOld"></div>
+    </div>
+  </section>
+
+  <section class="view" id="vMap">
+    <div class="card welcome">
+      <div style="font-size:48px">🎖️</div>
+      <div style="flex:1;min-width:240px">
+        <div class="lab">Merkez komutanından</div>
+        <div id="mpHi" style="font-size:17px;line-height:1.5"></div>
+        <div class="prog"><i id="mpBar" style="width:0"></i></div>
+        <div class="hint" id="mpTxt"></div>
+      </div>
+      <div class="row" style="margin:0"><button class="btn go" id="mpRep">📋 Görev raporu</button><button class="btn" id="mpSw">👤 Ajan değiştir</button></div>
+    </div>
+    <div class="mgrid" id="mpGrid"></div>
+  </section>
+
+  <section class="view" id="vPlay">
+    <div class="ptop"><button class="btn" id="pBack">← Harita</button><h2 id="pTitle"></h2><button class="btn" id="pBrief">📘 Brifing</button><div class="pills" id="pPills"></div></div>
+    <div class="hq"><span class="hqi">🎖️</span><div class="bubble" id="pMsg"></div></div>
+    <div id="stage"></div>
+  </section>
+
+  <section class="view" id="vRep">
+    <div class="card">
+      <div class="lab">ATAL Matematik · Operasyon Trigon</div>
+      <h2 style="margin:4px 0">📋 Görev Raporu</h2>
+      <div id="rpWho" class="mut"></div>
+      <div class="tblw"><table class="r" id="rpT"></table></div>
+      <div id="rpSum" style="margin-top:10px;font-size:17px"></div>
+      <div id="rpTo" class="fb info" style="margin-top:12px"></div>
+      <div class="row"><button class="btn ok" id="rpWa">🟢 WhatsApp ile gönder</button><button class="btn pri" id="rpMail">✉️ E-posta ile gönder</button><button class="btn" id="rpCopy">📋 Metni kopyala</button><button class="btn" id="rpPng">🖼️ Rapor kartını indir</button></div>
+      <details style="margin-top:12px"><summary>Gönderilecek metni göster</summary><pre class="txt" id="rpTxt"></pre></details>
+    </div>
+  </section>
+
+  <section class="view" id="vTeach">
+    <div class="card">
+      <div class="lab">ATAL Matematik</div>
+      <h2 style="margin:4px 0">👩‍🏫 Öğretmen Paneli</h2>
+      <p class="mut" style="margin:4px 0">1) Öğrencilere vereceğin bağlantıya WhatsApp numaranı / e-postanı ekle. Öğrencinin “Gönder” düğmesi raporu doğrudan sana yollar. 2) Gelen mesajları buraya yapıştırıp doğrulama kodunu kontrol et ve tabloyu Excel’e aktar.</p>
+    </div>
+    <div class="g2c even" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin-top:0">1 · Öğrenci bağlantısı ve karekod</h3>
+        <label class="f" for="tW">WhatsApp numaran (ülke koduyla, ör. 905321234567)</label><input class="t" id="tW" inputmode="numeric">
+        <label class="f" for="tE">E-posta adresin</label><input class="t" id="tE" type="email">
+        <label class="f" for="tO">Ödev notu (isteğe bağlı)</label><input class="t" id="tO" maxlength="120" placeholder="Son gün: 20 Aralık">
+        <label class="f" for="tU">Oyunun yayın adresi</label><input class="t" id="tU" placeholder="https://kullaniciadi.github.io/trigon/">
+        <div class="row"><button class="btn go" id="tGen">Bağlantı ve karekod oluştur</button></div>
+        <div class="fb" id="tFb"></div>
+        <div id="tOut" hidden>
+          <div class="link" id="tLink"></div>
+          <div class="c"><canvas id="tQr" width="320" height="320" style="width:240px;height:240px;border-radius:0"></canvas></div>
+          <div class="row c"><button class="btn" id="tCopy">🔗 Bağlantıyı kopyala</button><button class="btn" id="tPng">⬇ Karekodu indir</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">2 · Gelen raporları kontrol et</h3>
+        <p class="hint" style="margin-top:0">WhatsApp ya da e-postadan gelen mesajları (bir veya birçok) aşağıya yapıştır. Her rapordaki doğrulama kodu kontrol edilir; puanı elle değiştirilmiş raporlar “geçersiz” görünür.</p>
+        <textarea class="t" id="tIn" rows="7"></textarea>
+        <div class="row"><button class="btn pri" id="tChk">Kontrol et</button><button class="btn" id="tCsv" disabled>⬇ Excel (CSV) indir</button></div>
+        <div class="tblw" style="margin-top:10px"><table class="r" id="tTab"></table></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">3 · Sınıfta gösterim</h3>
+      <label><input type="checkbox" id="tAll"> Bu cihazda tüm görevleri kilitsiz aç (akıllı tahtada konu anlatımı için)</label>
+    </div>
+  </section>
+</main>
+<footer>Hazırlayan: <b>ATAL Matematik</b> · Operasyon Trigon · 11. sınıf trigonometri (Maarif Modeli: MAT.11.3.1 · MAT.11.3.2) · <a href="#ogretmen">👩‍🏫 Öğretmen paneli</a></footer>
+
+<div class="modal" id="mWin"><div class="mbox">
+  <div class="wst" id="wSt"></div>
+  <h2 id="wT" style="margin:6px 0"></h2>
+  <div id="wB" style="line-height:1.5"></div>
+  <div class="row c"><button class="btn" id="wAgain">↻ Tekrar oyna</button><button class="btn" id="wMap">🗺️ Harita</button><button class="btn go" id="wNext">Sonraki görev ▶</button></div>
+</div></div>
+<div class="modal" id="mBrief"><div class="mbox l"><div id="mbB"></div><div class="row c"><button class="btn go" id="mbClose">Göreve dön</button></div></div></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<script>var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<script>
+'use strict';
+const PI=Math.PI, $=id=>document.getElementById(id);
+const KEY='atal_trig11_oyun_v1', SALT='ATAL|TRIG11|2026|Operasyon';
+let DB=null; try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+DB=Object.assign({cur:null,prof:{},mute:false,all:false,og:null,pub:''},DB||{});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+const P=()=>DB.cur?DB.prof[DB.cur]:null;
+
+/* ---------- yardımcılar ---------- */
+function b64u(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function ub64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function fnv(s){let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(36).padStart(7,'0')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fmt(v,d=2){const r=Math.round(v*10**d)/10**d;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−')}
+function piL(x,den=60){const n=Math.round(x/PI*den);if(Math.abs(x/PI*den-n)>1e-6)return fmt(x);if(n===0)return '0';const g=gcd(Math.abs(n),den),a=n/g,b=den/g;return (a<0?'−':'')+(Math.abs(a)===1?'':Math.abs(a))+'π'+(b===1?'':'/'+b)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const norm=d=>((d%360)+360)%360;
+const S16=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function snapS(d){d=norm(d);let b=0,bd=999;for(const s of S16){const dd=Math.min(Math.abs(d-s),360-Math.abs(d-s));if(dd<bd){bd=dd;b=s}}return b}
+const SE={0:'0',30:'1/2',45:'√2/2',60:'√3/2',90:'1'};
+function refA(d){d=norm(d);return d<=90?d:d<=180?180-d:d<=270?d-180:360-d}
+function exact(fn,d){d=norm(d);const r=refA(d),sv=Math.sin(d*PI/180),cv=Math.cos(d*PI/180);let v,sg;
+  if(fn==='sin'){v=SE[r];sg=Math.sign(Math.round(sv*1e9))}
+  else if(fn==='cos'){v=SE[90-r];sg=Math.sign(Math.round(cv*1e9))}
+  else if(fn==='tan'){if(Math.abs(cv)<1e-9)return 'tanımsız';v={0:'0',30:'√3/3',45:'1',60:'√3'}[r];sg=Math.sign(Math.round(sv*cv*1e9))}
+  else {if(Math.abs(sv)<1e-9)return 'tanımsız';v={90:'0',60:'√3/3',45:'1',30:'√3'}[r];sg=Math.sign(Math.round(sv*cv*1e9))}
+  if(v==='0')return '0';return (sg<0?'−':'')+v}
+function quad(d){d=norm(d);if(d%90===0)return 0;return Math.floor(d/90)+1}
+const QN=['','I','II','III','IV'];
+
+let LOOPS=[],TIMERS=[],KEYH=null,CVS=[];
+function loop(fn){const h={on:true,stop(){h.on=false}};const f=t=>{if(!h.on)return;fn(t);if(h.on)requestAnimationFrame(f)};requestAnimationFrame(f);LOOPS.push(h);return h}
+function later(fn,ms){const id=setTimeout(fn,ms);TIMERS.push(id);return id}
+function stopAll(){LOOPS.forEach(h=>h.stop());LOOPS=[];TIMERS.forEach(clearTimeout);TIMERS=[];KEYH=null;CVS.forEach(o=>o.ro&&o.ro.disconnect());CVS=[];window.__G=null}
+document.addEventListener('keydown',e=>{if(!KEYH)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;KEYH(e)});
+function makeCv(cv,draw){const o={cv,w:0,h:0,c:cv.getContext('2d')};o.draw=()=>{if(o.w>0)draw(o)};o.fit=()=>{const r=cv.getBoundingClientRect();if(r.width<2)return;const d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.c.setTransform(d,0,0,d,0,0);o.w=r.width;o.h=r.height;o.draw()};if(window.ResizeObserver){o.ro=new ResizeObserver(()=>o.fit());o.ro.observe(cv)}requestAnimationFrame(()=>o.fit());CVS.push(o);return o}
+function drag(cv,on){let down=false;cv.addEventListener('pointerdown',e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}on(e.offsetX,e.offsetY,'down')});cv.addEventListener('pointermove',e=>{on(e.offsetX,e.offsetY,down?'move':'hover')});const up=e=>{if(down){down=false;on(e.offsetX,e.offsetY,'up')}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+function wm(c,w,h,dark){c.save();c.font='900 12px system-ui,sans-serif';c.fillStyle=dark?'rgba(255,190,90,.6)':'rgba(255,159,28,.55)';c.textAlign='right';c.textBaseline='bottom';c.fillText('ATAL',w-8,h-6);c.restore()}
+function txt(c,s,x,y,col,font,al,bl){c.fillStyle=col||'#1e2440';c.font=font||'600 13px system-ui,sans-serif';c.textAlign=al||'center';c.textBaseline=bl||'middle';c.fillText(s,x,y)}
+function dot(c,x,y,r,fill,stroke,lw){c.beginPath();c.arc(x,y,r,0,2*PI);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||2;c.stroke()}}
+function seg(c,x1,y1,x2,y2,col,lw,dash){c.beginPath();c.setLineDash(dash||[]);c.strokeStyle=col;c.lineWidth=lw||2;c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+
+/* grafik çizici */
+function drawGraph(o,g){const {c,w,h}=o,L=40,R=14,T=14,B=28;
+  const X=x=>L+(x-g.x0)/(g.x1-g.x0)*(w-L-R),Y=y=>T+(g.y1-y)/(g.y1-g.y0)*(h-T-B);
+  c.clearRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(0,0,w,h);
+  (g.bands||[]).forEach(b=>{c.fillStyle=b.col;c.fillRect(X(b.a),T,X(b.b)-X(b.a),h-T-B)});
+  const xt=g.xt||PI/2,yt=g.yt||1;
+  c.lineWidth=1;c.strokeStyle='#e8ecf5';
+  for(let k=Math.ceil(g.x0/xt-1e-9);k*xt<=g.x1+1e-9;k++){const x=X(k*xt);c.beginPath();c.moveTo(x,T);c.lineTo(x,h-B);c.stroke()}
+  for(let k=Math.ceil(g.y0/yt-1e-9);k*yt<=g.y1+1e-9;k++){const y=Y(k*yt);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke()}
+  c.strokeStyle='#59627a';c.lineWidth=1.6;
+  if(g.y0<=0&&g.y1>=0){c.beginPath();c.moveTo(L,Y(0));c.lineTo(w-R,Y(0));c.stroke()}
+  if(g.x0<=0&&g.x1>=0){c.beginPath();c.moveTo(X(0),T);c.lineTo(X(0),h-B);c.stroke()}
+  const xlab=g.xlab||(x=>piL(x)),xl=g.xl||xt;
+  for(let k=Math.ceil(g.x0/xl-1e-9);k*xl<=g.x1+1e-9;k++){const s=xlab(k*xl);if(s!=='')txt(c,s,X(k*xl),h-B+6,'#4a5168','600 12px system-ui,sans-serif','center','top')}
+  const ylab=g.ylab||(v=>fmt(v));
+  for(let k=Math.ceil(g.y0/yt-1e-9);k*yt<=g.y1+1e-9;k++){const s=ylab(k*yt);if(s!=='')txt(c,s,L-6,Y(k*yt),'#4a5168','600 12px system-ui,sans-serif','right','middle')}
+  (g.vlines||[]).forEach(v=>{seg(c,X(v.x),T,X(v.x),h-B,v.col||'#999',v.w||1.5,v.dash||[6,5]);if(v.lab)txt(c,v.lab,X(v.x),T+8,v.col||'#666','700 12px system-ui,sans-serif','center','middle')});
+  c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();
+  (g.hlines||[]).forEach(v=>{seg(c,L,Y(v.y),w-R,Y(v.y),v.col||'#999',v.w||1.5,v.dash||[6,5])});
+  const span=g.y1-g.y0;
+  for(const fn of (g.fns||[])){const a=fn.a??g.x0,b=fn.b??g.x1,N=Math.max(400,Math.round((w-L-R)*2*(b-a)/(g.x1-g.x0)));
+    c.strokeStyle=fn.col;c.lineWidth=fn.w||2.6;c.setLineDash(fn.dash||[]);c.globalAlpha=fn.alpha??1;c.lineJoin='round';c.beginPath();let pen=false,py=null;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=fn.f(x);if(!isFinite(y)||Math.abs(y)>1e4){pen=false;py=null;continue}
+      if(py!==null&&Math.abs(y-py)>span*1.2)pen=false;const yy=Math.max(g.y0-span,Math.min(g.y1+span,y));
+      if(!pen){c.moveTo(X(x),Y(yy));pen=true}else c.lineTo(X(x),Y(yy));py=y}
+    c.stroke();c.setLineDash([]);c.globalAlpha=1}
+  c.restore();
+  (g.pts||[]).forEach(p=>{dot(c,X(p.x),Y(p.y),p.r||6,p.fill||'#fff',p.col||'#1e2440',p.lw||2.5);if(p.lab)txt(c,p.lab,X(p.x)+(p.dx||0),Y(p.y)+(p.dy??-16),p.col||'#1e2440','800 13px system-ui,sans-serif')});
+  wm(c,w-R,h-B-2);
+  return {X,Y,L,R,T,B,ix:px=>g.x0+(px-L)/(w-L-R)*(g.x1-g.x0),iy:py=>g.y1-(py-T)/(h-T-B)*(g.y1-g.y0)}}
+
+/* ses, efekt, bildirim */
+let AC=null;
+function sfx(k){if(DB.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.08],[880,.13]],no:[[200,.2]],tick:[[1300,.03]],win:[[523,.1],[659,.1],[784,.1],[1047,.28]],lock:[[440,.05],[660,.07]],pop:[[900,.05]]}[k]||[];let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=k==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03);t+=d})}catch(e){}}
+function toast(m){const t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('on'),2200)}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function fb(el,kind,html){el.className='fb '+(kind===true?'ok':kind===false?'no':kind);el.innerHTML=html}
+function pills(a){$('pPills').innerHTML=a.map(x=>`<span class="pill2">${x}</span>`).join('')}
+function say(h){$('pMsg').innerHTML=h}
+let FXP=[];
+function confetti(){const cv=$('fx'),d=window.devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);const cols=['#ff9f1c','#2f6fed','#e5484d','#12a150','#7c3aed','#ffd166'];
+  for(let i=0;i<140;i++)FXP.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,r:Math.random()*PI,vr:(Math.random()-.5)*.3,c:cols[i%6],l:120+Math.random()*60});
+  if(confetti.on)return;confetti.on=true;const st=()=>{c.clearRect(0,0,innerWidth,innerHeight);FXP=FXP.filter(p=>p.l>0);FXP.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.vx*=.99;p.r+=p.vr;p.l--;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-5,-3,10,6);c.restore()});if(FXP.length)requestAnimationFrame(st);else{confetti.on=false;c.clearRect(0,0,innerWidth,innerHeight)}};requestAnimationFrame(st)}
+
+/* çoktan seçmeli: onDone(çarpan) 1 = ilk denemede, .5 = ikinci denemede, 0 = gösterildi */
+function mcq(box,q,opts,ans,okEx,onDone,noEx){box.innerHTML=`${q?`<div class="q">${q}</div>`:''}<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+  let tries=0;const f=box.querySelector('.fb'),bs=[...box.querySelectorAll('.opt')];
+  bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;tries++;
+    if(i===ans){b.classList.add('right');bs.forEach(x=>x.disabled=true);sfx('ok');fb(f,true,(tries===1?'✅ Doğru! ':'✅ Doğru, ikinci denemede. ')+okEx);onDone(tries===1?1:.5)}
+    else{b.classList.add('wrong');b.disabled=true;sfx('no');
+      if(tries>=2){bs[ans].classList.add('right');bs.forEach(x=>x.disabled=true);fb(f,false,`Doğru cevap: <b>${opts[ans]}</b>. ${okEx}`);onDone(0)}
+      else fb(f,false,'Olmadı. '+(noEx||'Bir hakkın daha var, tekrar düşün.'))}});
+  return {pick:i=>bs[i].click()}}
+
+/* ================= GÖREV 1 · RADAR KİLİDİ ================= */
+function gRadar(root,done){
+  const T=[
+    {t:'π/3',d:60,deg:60,ex:'π radyan = 180° olduğundan π/3 = 180°/3 = <b>60°</b>.'},
+    {t:'3π/4',d:135,deg:135,ex:'3π/4 = 3 · 45° = <b>135°</b> (II. bölge).'},
+    {t:'−90°',d:270,deg:-90,ex:'Negatif açı <b>saat yönünde</b> döner. −90° + 360° = <b>270°</b> → esas ölçü 270°.'},
+    {t:'405°',d:45,deg:405,ex:'405° = 360° + 45°. Işın bir tam tur atıp 45°’de durur → esas ölçü <b>45°</b>.'},
+    {t:'7π/6',d:210,deg:210,ex:'7π/6 = π + π/6 = 180° + 30° = <b>210°</b> (III. bölge).'},
+    {t:'−2π/3',d:240,deg:-120,ex:'−2π/3 = −120°. Saat yönünde 120° döner: −120° + 360° = <b>240°</b>.'},
+    {t:'750°',d:30,deg:750,ex:'750° = 2 · 360° + 30°. İki tam tur + 30° → esas ölçü <b>30°</b>.'},
+    {t:'17π/6',d:150,deg:510,ex:'17π/6 = 2π + 5π/6. Bir tam tur + 5π/6 → esas ölçü <b>5π/6 = 150°</b>.'}];
+  let i=0,pts=0,a=0,ang=0,phase='aim',spi=null;
+  root.innerHTML=`<div class="g2c"><div class="card"><canvas class="cv sq" id="cv"></canvas><div class="hint">Işını sürükleyerek döndür · ← → tuşları 15° döndürür · Enter kilitler</div></div>
+  <div class="card"><div class="lab">Hedef <span id="tn"></span></div><div class="target" id="tt"></div><div class="read" id="rd"></div>
+  <div class="row"><button class="btn" id="bp">↺ +15°</button><button class="btn" id="bm">↻ −15°</button><button class="btn pri" id="lk">🔒 Kilitle</button></div>
+  <div class="fb" id="fb"></div><div class="row"><button class="btn go" id="nx" hidden>Sonraki hedef ▶</button></div></div></div>`;
+  const o=makeCv($('cv'),draw);
+  function setAng(d){if(phase!=='aim')return;const n=norm(Math.round(d/15)*15);if(n!==ang)sfx('tick');ang=n;upd();o.draw()}
+  function upd(){$('rd').innerHTML=`Işının açısı: <b>${ang}°</b> = <b>${piL(ang*PI/180)}</b> radyan`}
+  function load(){const t=T[i];a=0;phase='aim';spi=null;$('tn').textContent=`${i+1} / ${T.length}`;$('tt').textContent=t.t;fb($('fb'),'','');$('nx').hidden=true;$('lk').disabled=false;pills([`🎯 Hedef ${i+1}/${T.length}`,`🏅 ${Math.round(pts)} puan`]);upd();o.draw()}
+  function hintFor(t){if(t.deg<0)return 'İpucu: negatif açı saat yönünde döner; 360° ekle.';if(t.deg>=360)return 'İpucu: 360°’nin katlarını çıkar.';if(t.t.includes('π'))return 'İpucu: π yerine 180° yaz.';return ''}
+  function lock(){if(phase!=='aim')return;const t=T[i];a++;
+    if(ang===t.d){const g=a===1?12.5:6;pts+=g;sfx('lock');fb($('fb'),true,`🎯 Kilitlendi! +${fmt(g,1)} puan<br>${t.ex}`);reveal()}
+    else if(a===1){sfx('no');shake($('cv'));fb($('fb'),false,`Olmadı, ışın ${ang}°’de. ${hintFor(t)} Bir hakkın daha var.`)}
+    else{sfx('no');fb($('fb'),false,`Hedef <b>${t.d}°</b>’deydi. ${t.ex}`);reveal()}}
+  function reveal(){phase='anim';$('lk').disabled=true;const t=T[i],dur=900+650*Math.floor(Math.abs(t.deg)/360),t0=performance.now();ang=t.d;upd();
+    const h=loop(now=>{const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);spi=t.deg*e;o.draw();if(u>=1){h.stop();phase='done';$('nx').hidden=false;pills([`🎯 Hedef ${i+1}/${T.length}`,`🏅 ${Math.round(pts)} puan`])}})}
+  function next(){if(phase!=='done')return;i++;if(i>=T.length)done(pts);else load()}
+  function draw(o){const {c,w,h}=o,R=Math.min(w,h)*.36,cx=w/2,cy=h/2;
+    c.fillStyle='#0b1a2c';c.fillRect(0,0,w,h);
+    for(let k=1;k<=4;k++){c.strokeStyle=`rgba(90,255,180,${k===4?.75:.2})`;c.lineWidth=k===4?2:1;c.beginPath();c.arc(cx,cy,R*k/4,0,2*PI);c.stroke()}
+    seg(c,cx-R,cy,cx+R,cy,'rgba(90,255,180,.3)',1);seg(c,cx,cy-R,cx,cy+R,'rgba(90,255,180,.3)',1);
+    for(let d=0;d<360;d+=15){const r=d*PI/180,l=d%90===0?14:d%45===0?10:6;seg(c,cx+(R-l)*Math.cos(r),cy-(R-l)*Math.sin(r),cx+R*Math.cos(r),cy-R*Math.sin(r),'rgba(90,255,180,.8)',1.5)}
+    const F='700 12px system-ui,sans-serif',col='#9fffd0';
+    txt(c,'0°',cx+R+8,cy-8,col,F,'left');txt(c,'0 / 2π',cx+R+8,cy+8,col,F,'left');
+    txt(c,'180°',cx-R-8,cy-8,col,F,'right');txt(c,'π',cx-R-8,cy+8,col,F,'right');
+    txt(c,'90° · π/2',cx,cy-R-14,col,F);txt(c,'270° · 3π/2',cx,cy+R+14,col,F);
+    const A=(spi!==null?spi:ang)*PI/180;
+    c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,-A,-A+.5,false);c.closePath();const gr=c.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,'rgba(90,255,180,.05)');gr.addColorStop(1,'rgba(90,255,180,.28)');c.fillStyle=gr;c.fill();
+    c.save();c.shadowColor='#5affb4';c.shadowBlur=14;seg(c,cx,cy,cx+R*Math.cos(A),cy-R*Math.sin(A),'#5affb4',3.5);c.restore();
+    dot(c,cx+R*Math.cos(A),cy-R*Math.sin(A),7,'#5affb4');
+    if(spi!==null){const N=240;c.strokeStyle='#ffd166';c.lineWidth=2.6;c.beginPath();let lx=0,ly=0,px=0,py=0;
+      for(let j=0;j<=N;j++){const ph=spi*j/N,r=R*(.16+.11*Math.abs(ph)/360),x=cx+r*Math.cos(ph*PI/180),y=cy-r*Math.sin(ph*PI/180);if(j===0)c.moveTo(x,y);else c.lineTo(x,y);px=lx;py=ly;lx=x;ly=y}c.stroke();
+      const an=Math.atan2(ly-py,lx-px);c.fillStyle='#ffd166';c.beginPath();c.moveTo(lx+9*Math.cos(an),ly+9*Math.sin(an));c.lineTo(lx+9*Math.cos(an+2.4),ly+9*Math.sin(an+2.4));c.lineTo(lx+9*Math.cos(an-2.4),ly+9*Math.sin(an-2.4));c.fill();
+      if(phase==='done'){dot(c,cx+R*Math.cos(A),cy-R*Math.sin(A),13,null,'#ff6b6b',3);txt(c,T[i].t+' → '+T[i].d+'°',cx,cy+R*.55,'#ffd166','800 16px system-ui,sans-serif')}}
+    dot(c,cx,cy,4,'#5affb4');wm(c,w,h,true)}
+  drag(o.cv,(x,y,k)=>{if(k==='down'||k==='move')setAng(Math.atan2(-(y-o.h/2),x-o.w/2)*180/PI)});
+  $('bp').onclick=()=>setAng(ang+15);$('bm').onclick=()=>setAng(ang-15);$('lk').onclick=lock;$('nx').onclick=next;
+  KEYH=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowUp'){setAng(ang+15);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){setAng(ang-15);e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();phase==='aim'?lock():next()}};
+  say('Radarın ışınını hedef açıya kilitle! Hedefler bazen <b>radyan</b>, bazen <b>negatif</b>, bazen <b>360°’den büyük</b> verilecek. Her seferinde <b>esas ölçüyü</b> bul. İlk denemede doğru: 12,5 puan, ikinci denemede: 6 puan.');
+  window.__G={T,get i(){return i},get phase(){return phase},setAng,lock,next,get pts(){return pts}};
+  load()}
+
+/* ================= GÖREV 2 · GÖLGE AVCISI ================= */
+function gShadow(root,done){
+  const M=[
+    {q:'P’yi <b>sin θ = 1</b> olacak yere götür.',d:90,show:1,ex:'sin θ, P’nin <b>y koordinatı</b>dır. y = 1 çemberin en tepesi: θ = 90°.'},
+    {q:'P’yi <b>cos θ = −1</b> olacak yere götür.',d:180,show:1,ex:'cos θ, P’nin <b>x koordinatı</b>dır. x = −1 en sol nokta: θ = 180°.'},
+    {q:'<b>sin θ = 1/2</b> ve <b>cos θ &gt; 0</b>',d:30,show:1,ex:'y = 1/2 olan iki nokta var: 30° ve 150°. x &gt; 0 (sağ taraf) olan <b>30°</b>.'},
+    {q:'<b>sin θ = 1/2</b> ve <b>cos θ &lt; 0</b>',d:150,ex:'Referans açı 30°. x &lt; 0, y &gt; 0 → II. bölge: 180° − 30° = <b>150°</b>.'},
+    {q:'<b>cos θ = √2/2</b> ve <b>sin θ &lt; 0</b>',d:315,ex:'x = √2/2 → referans açı 45°. y &lt; 0 → IV. bölge: 360° − 45° = <b>315°</b>.'},
+    {q:'<b>tan θ = 1</b> ve θ <b>III. bölgede</b>',d:225,tan:1,ex:'tan θ = 1 → referans 45°. III. bölge: 180° + 45° = <b>225°</b>. Orada sin ve cos ikisi de negatif, oranları pozitif.'},
+    {q:'<b>sin θ = −√3/2</b> ve <b>cos θ &lt; 0</b>',d:240,ex:'y = −√3/2 → referans 60°. x &lt; 0, y &lt; 0 → III. bölge: 180° + 60° = <b>240°</b>.'},
+    {q:'<b>cot θ = −√3</b> ve <b>sin θ &gt; 0</b>',d:150,cot:1,ex:'cot θ = cos θ / sin θ = −√3 → referans 30°. sin &gt; 0 ve cot &lt; 0 → II. bölge: <b>150°</b>.'}];
+  let i=0,pts=0,a=0,ang=0,phase='aim';
+  root.innerHTML=`<div class="g2c"><div class="card"><canvas class="cv sq" id="cv"></canvas><div class="hint">P’yi çember üzerinde sürükle. <b style="color:#2f6fed">Mavi gölge = cos θ</b> (x), <b style="color:#e5484d">kırmızı gölge = sin θ</b> (y).</div></div>
+  <div class="card"><div class="lab">Görev <span id="tn"></span><span class="tag" id="md"></span></div><div class="q" id="tq"></div><div class="vals" id="vl"></div>
+  <div class="row"><button class="btn pri" id="ck">✔ Kontrol et</button></div><div class="fb" id="fb"></div><div class="row"><button class="btn go" id="nx" hidden>Sonraki ▶</button></div></div></div>`;
+  const o=makeCv($('cv'),draw);
+  const m=()=>M[i];
+  function vals(){const s=m().show||phase!=='aim',v=f=>s?exact(f,ang):'?';let h=`<span>θ</span><b>${ang}° = ${piL(ang*PI/180)}</b><span style="color:#e5484d">sin θ</span><b>${v('sin')}</b><span style="color:#2f6fed">cos θ</span><b>${v('cos')}</b>`;
+    if(m().tan||phase!=='aim')h+=`<span style="color:#12a150">tan θ</span><b>${v('tan')}</b>`;if(m().cot||phase!=='aim')h+=`<span style="color:#f08c00">cot θ</span><b>${v('cot')}</b>`;$('vl').innerHTML=h}
+  function setAng(d){if(phase!=='aim')return;const n=snapS(d);if(n!==ang)sfx('tick');ang=n;vals();o.draw()}
+  function load(){a=0;phase='aim';$('tn').textContent=`${i+1} / ${M.length}`;$('md').textContent=m().show?'Eğitim: değerler açık':'Değerler gizli!';$('tq').innerHTML=m().q;fb($('fb'),'','');$('nx').hidden=true;$('ck').disabled=false;pills([`🔦 ${i+1}/${M.length}`,`🏅 ${Math.round(pts)} puan`]);vals();o.draw()}
+  function check(){if(phase!=='aim')return;a++;const t=m();
+    if(ang===t.d){const g=a===1?12.5:6;pts+=g;sfx('ok');phase='done';fb($('fb'),true,`✅ Doğru! +${fmt(g,1)} puan<br>${t.ex}`);end()}
+    else if(a===1){sfx('no');shake($('cv'));fb($('fb'),false,`Olmadı. P şu an ${ang}°’de: sin = ${exact('sin',ang)}, cos = ${exact('cos',ang)}. Bir hakkın daha var.`)}
+    else{sfx('no');fb($('fb'),false,`Doğru yer <b>${t.d}°</b>. ${t.ex}`);const from=ang,to=t.d,t0=performance.now();phase='anim';let dd=to-from;if(dd>180)dd-=360;if(dd<-180)dd+=360;
+      const h=loop(now=>{const u=Math.min(1,(now-t0)/700);ang=norm(from+dd*u);o.draw();if(u>=1){h.stop();ang=to;phase='done';end()}})}}
+  function end(){vals();o.draw();$('ck').disabled=true;$('nx').hidden=false;pills([`🔦 ${i+1}/${M.length}`,`🏅 ${Math.round(pts)} puan`])}
+  function next(){if(phase!=='done')return;i++;if(i>=M.length)done(pts);else load()}
+  function draw(o){const {c,w,h}=o,R=Math.min(w,h)*.34,cx=w/2,cy=h/2,X=v=>cx+v*R,Y=v=>cy-v*R;
+    c.fillStyle='#fff';c.fillRect(0,0,w,h);
+    [['I',.45,.45],['II',-.45,.45],['III',-.45,-.45],['IV',.45,-.45]].forEach(q=>txt(c,q[0]+'. bölge',X(q[1]),Y(q[2]),'#b5bdd0','800 13px system-ui,sans-serif'));
+    seg(c,X(-1.35),cy,X(1.35),cy,'#59627a',1.5);seg(c,cx,Y(-1.35),cx,Y(1.35),'#59627a',1.5);
+    [[1,'1'],[-1,'−1'],[.5,'1/2'],[-.5,'−1/2']].forEach(([v,s])=>{seg(c,X(v),cy-4,X(v),cy+4,'#59627a',1.5);txt(c,s,X(v),cy+14,'#59627a','600 11px system-ui,sans-serif');seg(c,cx-4,Y(v),cx+4,Y(v),'#59627a',1.5);txt(c,s,cx-16,Y(v),'#59627a','600 11px system-ui,sans-serif','right')});
+    c.strokeStyle='#1e2440';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,2*PI);c.stroke();
+    S16.forEach(d=>dot(c,X(Math.cos(d*PI/180)),Y(Math.sin(d*PI/180)),2.5,'#c3cada'));
+    const r=ang*PI/180,px=Math.cos(r),py=Math.sin(r);
+    c.strokeStyle='#ffb340';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R*.18,0,-r,true);c.stroke();
+    const t=m();
+    if(t.tan){seg(c,X(1),Y(-1.45),X(1),Y(1.45),'#12a150',1.5,[5,4]);txt(c,'tanjant ekseni',X(1)+6,Y(1.38),'#12a150','700 11px system-ui,sans-serif','left');if(Math.abs(px)>1e-6){const tv=py/px;if(Math.abs(tv)<1.45){seg(c,cx,cy,X(1),Y(tv),'#12a150',1.5,[3,3]);seg(c,X(1),cy,X(1),Y(tv),'#12a150',5);dot(c,X(1),Y(tv),5,'#12a150')}}}
+    if(t.cot){seg(c,X(-1.45),Y(1),X(1.45),Y(1),'#f08c00',1.5,[5,4]);txt(c,'kotanjant ekseni',X(-1.4),Y(1)-10,'#f08c00','700 11px system-ui,sans-serif','left');if(Math.abs(py)>1e-6){const cv=px/py;if(Math.abs(cv)<1.45){seg(c,cx,cy,X(cv),Y(1),'#f08c00',1.5,[3,3]);seg(c,cx,Y(1),X(cv),Y(1),'#f08c00',5);dot(c,X(cv),Y(1),5,'#f08c00')}}}
+    seg(c,X(px),Y(py),X(px),cy,'#e5484d',5);seg(c,cx,cy,X(px),cy,'#2f6fed',5);
+    seg(c,X(px),Y(py),cx,Y(py),'#e5484d',1,[4,4]);
+    seg(c,cx,cy,X(px),Y(py),'#1e2440',2);
+    dot(c,X(px),Y(py),16,'rgba(255,159,28,.25)');dot(c,X(px),Y(py),8,'#ff9f1c','#fff',2);
+    txt(c,'P',X(px*1.13),Y(py*1.13),'#1e2440','900 15px system-ui,sans-serif');
+    if(t.show||phase!=='aim'){txt(c,'cos = '+exact('cos',ang),X(px/2),cy+(py>=0?16:-16),'#2f6fed','800 13px system-ui,sans-serif');txt(c,'sin = '+exact('sin',ang),X(px)+(px>=0?10:-10),Y(py/2),'#e5484d','800 13px system-ui,sans-serif',px>=0?'left':'right')}
+    wm(c,w,h)}
+  drag(o.cv,(x,y,k)=>{if(k==='down'||k==='move')setAng(Math.atan2(-(y-o.h/2),x-o.w/2)*180/PI)});
+  $('ck').onclick=check;$('nx').onclick=next;
+  KEYH=e=>{const ix=S16.indexOf(ang);if(e.key==='ArrowLeft'||e.key==='ArrowUp'){setAng(S16[(ix+1)%16]);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){setAng(S16[(ix+15)%16]);e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();phase==='aim'?check():next()}};
+  say('Birim çemberde her noktanın bir “gölgesi” var: <b>x gölgesi cos θ</b>, <b>y gölgesi sin θ</b>. İlk 3 görevde değerleri görerek öğren, sonra değerler gizlenecek: gölgelerden ve bölgelerden yola çıkarak P’yi doğru yere koy!');
+  window.__G={M,get i(){return i},get phase(){return phase},setAng,check,next,get pts(){return pts}};
+  load()}
+
+/* ================= GÖREV 3 · BÖLGE KALESİ ================= */
+function gSign(root,done){
+  const C=shuffle([['sin 210°',210,'sin'],['cos 100°',100,'cos'],['tan 300°',300,'tan'],['cot 135°',135,'cot'],['sin(−30°)',-30,'sin'],['cos(5π/3)',300,'cos'],['tan(7π/6)',210,'tan'],['sin(2π/3)',120,'sin'],['cos(−120°)',-120,'cos'],['tan 400°',400,'tan'],['cot 250°',250,'cot'],['sin(3π/2)',270,'sin']]);
+  const LIM=9000;let i=0,ok=0,streak=0,best=0,phase='q',t0=0,res=[];
+  root.innerHTML=`<div class="g2c"><div class="card"><div class="castle" id="cs"></div><div class="sgcard" id="sc"></div><div class="tbar"><i id="tb"></i></div>
+  <div class="row c"><button class="btn big pos" id="bp">➕ Pozitif</button><button class="btn big neg" id="bn">➖ Negatif</button></div><div class="hint c">Klavye: ← pozitif · → negatif</div>
+  <div class="fb" id="fb"></div><div class="row c"><button class="btn go" id="nx" hidden>Devam ▶</button></div></div>
+  <div class="card"><canvas class="cv sq" id="cv"></canvas></div></div>`;
+  const o=makeCv($('cv'),draw);
+  const truth=x=>{const r=x[1]*PI/180,v=x[2]==='sin'?Math.sin(r):x[2]==='cos'?Math.cos(r):x[2]==='tan'?Math.tan(r):Math.cos(r)/Math.sin(r);return v>0?1:-1};
+  function castle(){$('cs').innerHTML=C.map((_,k)=>`<span class="${res[k]===1?'g':res[k]===0?'r':''}"></span>`).join('')}
+  function load(){phase='q';t0=performance.now();$('sc').textContent=C[i][0];fb($('fb'),'','');$('nx').hidden=true;$('bp').disabled=$('bn').disabled=false;pills([`🏰 ${i+1}/${C.length}`,`✅ ${ok}`,`🔥 Seri ${streak}`]);castle();o.draw()}
+  function explain(x){const e=norm(x[1]),q=quad(e),f=x[2],s=truth(x)>0?'pozitif':'negatif';let h=`<b>${x[0]}</b>: `;
+    if(x[1]!==e)h+=`${x[1]<0?'−'+(-x[1])+'° + 360°':x[1]+'° − 360°'} = ${e}° → `;else if(x[0].includes('π'))h+=`${e}° → `;
+    if(q===0)h+=`${e}° bir eksen üzerinde: ${f} ${e}° = ${exact(f,e)} → <b>${s}</b>.`;
+    else h+=`${QN[q]}. bölge. ${['','Burada hepsi pozitif','Burada yalnızca sin (ve kosekant) pozitif','Burada yalnızca tan ve cot pozitif','Burada yalnızca cos (ve sekant) pozitif'][q]} → ${f} <b>${s}</b>.`;return h}
+  function answer(sg){if(phase!=='q')return;phase='a';$('bp').disabled=$('bn').disabled=true;const x=C[i],ok1=sg===truth(x);res[i]=ok1?1:0;
+    if(ok1){ok++;streak++;best=Math.max(best,streak);sfx('ok');fb($('fb'),true,(streak>=3?`🔥 ${streak} seri! `:'✅ ')+explain(x));later(next,1700)}
+    else{streak=0;sfx('no');shake($('sc'));fb($('fb'),false,(sg===null?'⏰ Süre doldu! ':'❌ ')+explain(x));$('nx').hidden=false}
+    pills([`🏰 ${i+1}/${C.length}`,`✅ ${ok}`,`🔥 Seri ${streak}`]);castle();o.draw()}
+  function next(){if(phase!=='a')return;phase='x';i++;if(i>=C.length){done(ok/C.length*100)}else load()}
+  loop(now=>{if(phase!=='q'){return}const u=Math.min(1,(now-t0)/LIM);$('tb').style.transform=`scaleX(${1-u})`;if(u>=1)answer(null)});
+  function draw(o){const {c,w,h}=o,R=Math.min(w,h)*.36,cx=w/2,cy=h/2;c.fillStyle='#fff';c.fillRect(0,0,w,h);
+    const x=C[i],e=x?norm(x[1]):0,q=phase!=='q'&&x?quad(e):-1;
+    const Q=[[1,'Hepsi +',0],[2,'sin +',PI/2],[3,'tan, cot +',PI],[4,'cos +',3*PI/2]];
+    Q.forEach(([n,lab,a0])=>{c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,-a0,-a0-PI/2,true);c.closePath();c.fillStyle=q===n?'rgba(255,209,102,.55)':['','#eaf7ef','#fdeeee','#eef7e9','#eaf0ff'][n];c.fill();
+      const mid=a0+PI/4;txt(c,QN[n]+'. bölge',cx+R*.55*Math.cos(mid),cy-R*.55*Math.sin(mid)-10,'#59627a','800 13px system-ui,sans-serif');txt(c,lab,cx+R*.55*Math.cos(mid),cy-R*.55*Math.sin(mid)+10,'#1e2440','900 15px system-ui,sans-serif')});
+    c.strokeStyle='#1e2440';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,2*PI);c.stroke();seg(c,cx-R-10,cy,cx+R+10,cy,'#59627a',1.5);seg(c,cx,cy-R-10,cx,cy+R+10,'#59627a',1.5);
+    txt(c,'0°',cx+R+14,cy-10,'#59627a','700 12px system-ui,sans-serif','left');txt(c,'90°',cx+8,cy-R-12,'#59627a','700 12px system-ui,sans-serif','left');txt(c,'180°',cx-R-14,cy-10,'#59627a','700 12px system-ui,sans-serif','right');txt(c,'270°',cx+8,cy+R+12,'#59627a','700 12px system-ui,sans-serif','left');
+    if(phase!=='q'&&x){const r=e*PI/180;seg(c,cx,cy,cx+R*Math.cos(r),cy-R*Math.sin(r),'#ff9f1c',4);dot(c,cx+R*Math.cos(r),cy-R*Math.sin(r),8,'#ff9f1c','#fff',2);txt(c,e+'°',cx+(R+24)*Math.cos(r),cy-(R+18)*Math.sin(r),'#c56d00','900 14px system-ui,sans-serif')}
+    wm(c,w,h)}
+  $('bp').onclick=()=>answer(1);$('bn').onclick=()=>answer(-1);$('nx').onclick=next;
+  KEYH=e=>{if(e.key==='ArrowLeft'||e.key==='+'){answer(1);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='-'){answer(-1);e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();next()}};
+  say('Kaleyi savun! Her kartta bir trigonometrik değer var. Hesaplamadan, sadece <b>açının bölgesine</b> bakarak işaretini bul. Önce esas ölçüyü bul, sonra bölgeyi düşün. Her kart için 9 saniyen var!');
+  window.__G={C,get i(){return i},get phase(){return phase},answer,next,truth,get ok(){return ok}};
+  load()}
+
+/* ================= GÖREV 4 · DALGA GÖZLEMCİSİ ================= */
+function gWatch(root,done){
+  const F={sin:Math.sin,cos:Math.cos,tan:Math.tan,cot:x=>Math.cos(x)/Math.sin(x)},COL={sin:'#e5484d',cos:'#2f6fed',tan:'#12a150',cot:'#f08c00'};
+  const T=[
+    {f:'sin',ty:'seg',q:'y = sin x hangi çeyreklerde <b>ARTAN</b>? (Tümünü seç)',ans:[0,3],ex:'Grafik [0, π/2] ve [3π/2, 2π] aralıklarında yükseliyor → artan. Ortadaki iki çeyrekte iniyor → azalan.'},
+    {f:'cos',ty:'seg',q:'y = cos x hangi çeyreklerde <b>AZALAN</b>?',ans:[0,1],ex:'cos x, 0’da en büyük (1), π’de en küçük (−1) → [0, π] aralığında azalan, [π, 2π] aralığında artan.'},
+    {f:'sin',ty:'seg',q:'y = sin x hangi çeyreklerde <b>NEGATİF</b> (x ekseninin altında)?',ans:[2,3],ex:'sin x, (π, 2π) aralığında x ekseninin altında → III. ve IV. bölge açıları.'},
+    {f:'sin',ty:'pt',q:'y = sin x’in <b>SIFIRLARINI</b> (x eksenini kestiği yerler) işaretle.',ans:[0,4,8],ex:'sin x = 0 → x = 0, π, 2π (genel olarak x = kπ).'},
+    {f:'cos',ty:'pt',q:'y = cos x’in <b>EN KÜÇÜK</b> değeri aldığı x değerini işaretle.',ans:[4],ex:'cos x’in en küçük değeri −1’dir ve x = π’de alınır.'},
+    {f:'tan',ty:'pt',q:'y = tan x’in <b>TANIMSIZ</b> olduğu (grafiğin koptuğu) x değerlerini işaretle.',ans:[2,6],ex:'tan x = sin x / cos x; cos x = 0 olduğunda tanımsız: x = π/2 ve 3π/2. Bu dikey çizgiler <b>asimptot</b>tur.'},
+    {f:'cot',ty:'seg',q:'y = cot x hangi çeyreklerde <b>AZALAN</b>?',ans:[0,1,2,3],ex:'cot x, tanımlı olduğu her aralıkta sürekli azalır: dört çeyreğin hepsi!'},
+    {f:'tan',ty:'mcq',q:'tan x grafiği kendini her kaç birimde tekrar ediyor? (periyot)',o:['π/2','π','2π','4π'],a:1,ex:'Mor şeritlerin her biri aynı parça: tan’ın periyodu <b>π</b>. (sin ve cos için 2π.)'}];
+  let i=0,pts=0,a=0,sel=new Set(),phase='q',G=null;
+  root.innerHTML=`<div class="g2c"><div class="card"><canvas class="cv wide" id="cv"></canvas><div class="hint" id="hn"></div></div>
+  <div class="card"><div class="lab">Gözlem <span id="tn"></span></div><div class="q" id="tq"></div><div id="mq"></div>
+  <div class="row"><button class="btn pri" id="ck">✔ Kontrol et</button><button class="btn" id="cl">Temizle</button></div><div class="fb" id="fb"></div><div class="row"><button class="btn go" id="nx" hidden>Sonraki ▶</button></div></div></div>`;
+  const o=makeCv($('cv'),draw),t=()=>T[i];
+  function load(){a=0;sel=new Set();phase='q';const x=t();$('tn').textContent=`${i+1} / ${T.length}`;$('tq').innerHTML=x.q;fb($('fb'),'','');$('nx').hidden=true;
+    $('hn').innerHTML=x.ty==='seg'?'Grafiğin üzerine dokunarak çeyrekleri (π/2 genişliğindeki şeritleri) seç.':x.ty==='pt'?'x ekseni üzerindeki küçük halkalara dokunarak noktaları seç.':'Grafiği incele ve cevabı seç.';
+    $('ck').hidden=$('cl').hidden=x.ty==='mcq';$('ck').disabled=false;$('mq').innerHTML='';
+    if(x.ty==='mcq')mcq($('mq'),'',x.o,x.a,x.ex,f=>{pts+=12.5*f;phase='done';$('nx').hidden=false;pills([`🔭 ${i+1}/${T.length}`,`🏅 ${Math.round(pts)} puan`]);o.draw()});
+    pills([`🔭 ${i+1}/${T.length}`,`🏅 ${Math.round(pts)} puan`]);o.draw()}
+  function cfg(){const x=t();if(x.ty==='mcq'){const bands=[];for(let k=-2;k<2;k++)if(k%2===0)bands.push({a:k*PI,b:(k+1)*PI,col:'rgba(124,58,237,.10)'});return {x0:-2*PI,x1:2*PI,y0:-3,y1:3,xt:PI/2,xl:PI,bands,fns:[{f:F.tan,col:COL.tan}],vlines:[-1.5,-.5,.5,1.5].map(k=>({x:k*PI,col:'#b9a3f0',dash:[4,4],w:1}))}}
+    const big=x.f==='tan'||x.f==='cot',bands=[];
+    for(let k=0;k<4;k++){const isA=x.ans.includes(k),isS=sel.has(k);let col=null;if(x.ty==='seg'){if(phase==='done'&&isA)col='rgba(18,161,80,.18)';else if(phase==='done'&&isS)col='rgba(229,72,77,.15)';else if(isS)col='rgba(255,209,102,.45)'}if(col)bands.push({a:k*PI/2,b:(k+1)*PI/2,col})}
+    const pts2=[];if(x.ty==='pt'){for(let k=0;k<=8;k++){const isA=x.ans.includes(k),isS=sel.has(k);pts2.push({x:k*PI/4,y:0,r:isS||(phase==='done'&&isA)?8:6,fill:phase==='done'&&isA?'#12a150':isS?(phase==='done'?'#e5484d':'#ff9f1c'):'#fff',col:'#59627a',lw:2})}
+      if(phase==='done'&&i===4)pts2.push({x:PI,y:-1,r:7,fill:'#2f6fed',col:'#fff',lab:'(π, −1) en küçük',dy:18})}
+    const vl=[];if(x.f==='tan'||x.f==='cot')(x.f==='tan'?[PI/2,3*PI/2]:[0,PI,2*PI]).forEach(v=>{if(phase==='done'||x.ty!=='pt')vl.push({x:v,col:'#9aa3b8',dash:[5,5],w:1.2})});
+    return {x0:0,x1:2*PI,y0:big?-3:-1.6,y1:big?3:1.6,xt:PI/4,xl:PI/4,yt:big?1:.5,ylab:v=>Math.abs(v-Math.round(v))<1e-9||!big?fmt(v):'',bands,fns:[{f:F[x.f],col:COL[x.f],w:3}],pts:pts2,vlines:vl}}
+  function draw(o){G=drawGraph(o,cfg());const x=t();if(x.ty!=='mcq'){const lb=x.f==='cot'?'y = cot x':'y = '+x.f+' x';txt(o.c,lb,o.w-20,24,COL[x.f],'900 16px system-ui,sans-serif','right')}
+    if(x.ty==='seg')for(let k=0;k<4;k++)txt(o.c,['1.','2.','3.','4.'][k]+' çeyrek',G.X((k+.5)*PI/2),o.h-44,'#9aa3b8','700 11px system-ui,sans-serif')}
+  drag(o.cv,(px,py,k)=>{if(k!=='down'||phase!=='q'||!G)return;const x=t();if(x.ty==='seg'){const v=G.ix(px);if(v<0||v>2*PI)return;const q=Math.min(3,Math.floor(v/(PI/2)));sel.has(q)?sel.delete(q):sel.add(q);sfx('pop');o.draw()}
+    else if(x.ty==='pt'){let best=-1,bd=24;for(let k2=0;k2<=8;k2++){const d=Math.abs(G.X(k2*PI/4)-px);if(d<bd){bd=d;best=k2}}if(best>=0){sel.has(best)?sel.delete(best):sel.add(best);sfx('pop');o.draw()}}});
+  function check(){if(phase!=='q')return;const x=t();if(!sel.size){toast('Önce seçim yap!');return}a++;const okk=sel.size===x.ans.length&&x.ans.every(k=>sel.has(k));
+    if(okk){const g=a===1?12.5:6;pts+=g;sfx('ok');phase='done';fb($('fb'),true,`✅ Doğru! +${fmt(g,1)} puan<br>${x.ex}`);fin()}
+    else if(a===1){sfx('no');shake($('cv'));fb($('fb'),false,'Tam olmadı. Grafiği soldan sağa takip et ve tekrar dene. (Bir hakkın daha var.)')}
+    else{sfx('no');phase='done';fb($('fb'),false,`Yeşil olanlar doğru cevap. ${x.ex}`);fin()}}
+  function fin(){$('ck').disabled=true;$('nx').hidden=false;pills([`🔭 ${i+1}/${T.length}`,`🏅 ${Math.round(pts)} puan`]);o.draw()}
+  function next(){if(phase!=='done')return;i++;if(i>=T.length)done(pts);else load()}
+  $('ck').onclick=check;$('cl').onclick=()=>{if(phase==='q'){sel.clear();o.draw()}};$('nx').onclick=next;
+  say('Gözlem kulesindesin. Dört fonksiyonun grafiğini inceleyip <b>artan/azalan</b> aralıkları, <b>sıfırları</b>, <b>en küçük değeri</b>, <b>tanımsız</b> noktaları ve <b>periyodu</b> bulacaksın. İpucu: Grafiği soldan sağa bir yokuş gibi yürü!');
+  window.__G={T,get i(){return i},get phase(){return phase},sel:k=>{sel.add(k);o.draw()},check,next,get pts(){return pts}};
+  load()}
+
+/* ================= GÖREV 5 · DALGA EŞLEŞTİR ================= */
+function gMatch(root,done){
+  const B={sin:Math.sin,cos:Math.cos};
+  const R=[
+    {b:'sin',tg:{k:2,m:1,r:0,s:0},sl:['k'],q:'Turuncu hedef grafiğin <b>görüntü kümesi</b> nedir?',o:['[−2, 2]','[−1, 1]','[0, 2]','[−2, 0]'],a:0,ex:'Tepe 2, dip −2 → [−2, 2]. k = 2 grafiği dikeyde 2 kat uzatır (genlik 2).'},
+    {b:'sin',tg:{k:1,m:1,r:0,s:1},sl:['s'],q:'Hedef grafiğin <b>en büyük değeri</b> kaçtır?',o:['1','2','0','3'],a:1,ex:'sin x en fazla 1; grafik 1 birim yukarı kaymış → 1 + 1 = 2.'},
+    {b:'sin',tg:{k:1,m:2,r:0,s:0},sl:['m'],q:'Hedef grafiğin <b>periyodu</b> nedir?',o:['2π','π','π/2','4π'],a:1,ex:'Periyot = 2π / |m| = 2π / 2 = π. Grafik yatayda sıkışmış.'},
+    {b:'cos',tg:{k:1,m:1,r:-2,s:0},sl:['r'],q:'Hedef, mavi y = cos x grafiğine göre nasıl <b>ötelenmiş</b>?',o:['π/3 sağa','π/3 sola','π/3 yukarı','π/3 aşağı'],a:0,ex:'Tepe noktası x = 0’dan x = π/3’e kaymış → π/3 sağa öteleme: cos(x − π/3).'},
+    {b:'sin',tg:{k:3,m:2,r:0,s:-1},sl:['k','m','s'],q:'Hedef grafiğin <b>görüntü kümesi</b> nedir?',o:['[−3, 3]','[−4, 2]','[−2, 4]','[−1, 3]'],a:1,ex:'Genlik 3, orta çizgi y = −1 → [−1 − 3, −1 + 3] = [−4, 2].'},
+    {b:'cos',tg:{k:-2,m:1,r:0,s:1},sl:['k','s'],q:'Hedef grafikte <b>f(0)</b> kaçtır?',o:['3','−1','1','−2'],a:1,ex:'Grafik x = 0’da −1’den geçiyor. Bu bir <b>ters dönmüş</b> cos grafiği: k negatif!'}];
+  const SL={k:{min:-3,max:3,st:.5,lab:'k · dikey uzama'},m:{min:.5,max:3,st:.5,lab:'m · periyot'},r:{min:-6,max:6,st:1,lab:'r · yatay öteleme'},s:{min:-2,max:2,st:.5,lab:'s · dikey öteleme'}};
+  let i=0,pts=0,p={},phase='q',moves=0;
+  root.innerHTML=`<div class="g2c"><div class="card"><canvas class="cv wide" id="cv"></canvas><div class="formula c" id="fs"></div><div class="hint c" id="rd"></div></div>
+  <div class="card"><div class="lab">Sinyal <span id="tn"></span></div><div id="mq"></div><div id="sls" hidden></div><div class="fb" id="fb"></div><div class="row"><button class="btn go" id="nx" hidden>Sonraki sinyal ▶</button></div></div></div>`;
+  const o=makeCv($('cv'),draw),r=()=>R[i];
+  const fn=(q,b)=>x=>q.k*B[b](q.m*x+q.r*PI/6)+q.s;
+  function fstr(q,b){const k=q.k===1?'':q.k===-1?'−':fmt(q.k)+'·';let inn=(q.m===1?'':fmt(q.m))+'x';if(q.r)inn+=(q.r>0?' + ':' − ')+piL(Math.abs(q.r)*PI/6);const arg=q.m===1&&!q.r?' x':`(${inn})`;const s=q.s?(q.s>0?' + ':' − ')+fmt(Math.abs(q.s)):'';return `f(x) = ${k}${b}${arg}${s}`}
+  function upd(){$('fs').textContent=phase==='q'?'Hedef sinyali çöz!':fstr(p,r().b);const K=Math.abs(p.k);$('rd').innerHTML=phase==='q'?'Turuncu kesikli: hedef · Mavi: senin dalgan':`Genlik |k| = ${fmt(K)} · Periyot = 2π/|m| = ${piL(2*PI/p.m)} · Görüntü kümesi = [${fmt(p.s-K)}, ${fmt(p.s+K)}]`}
+  function load(){p={k:1,m:1,r:0,s:0};phase='q';moves=0;$('tn').textContent=`${i+1} / ${R.length}`;fb($('fb'),'','');$('nx').hidden=true;$('sls').hidden=true;
+    mcq($('mq'),'<span class="tag">1. adım</span> '+r().q,r().o,r().a,r().ex,f=>{pts+=8.33*f;later(sliders,500)});pills([`🎛️ ${i+1}/${R.length}`,`🏅 ${Math.round(pts)} puan`]);upd();o.draw()}
+  function sliders(){phase='s';const box=$('sls');box.hidden=false;
+    box.innerHTML=`<div class="q"><span class="tag">2. adım</span> Mavi dalgayı turuncu hedefin tam üstüne oturt!</div>`+r().sl.map(k=>`<div class="slrow"><span>${SL[k].lab}</span><input type="range" id="s_${k}" min="${SL[k].min}" max="${SL[k].max}" step="${SL[k].st}" value="${p[k]}"><b id="v_${k}"></b></div>`).join('')+`<div class="hint">Diğer parametreler sabit: ${['k','m','r','s'].filter(k=>!r().sl.includes(k)).map(k=>k+' = '+(k==='r'?'0':fmt(p[k]))).join(', ')}</div>`;
+    r().sl.forEach(k=>{const inp=$('s_'+k);const sv=()=>{$('v_'+k).textContent=k==='r'?piL(p.r*PI/6):fmt(p[k])};sv();inp.oninput=()=>{set(k,+inp.value);sv()}});upd();o.draw();pills([`🎛️ ${i+1}/${R.length}`,`🏅 ${Math.round(pts)} puan`])}
+  function same(){const f=fn(p,r().b),g=fn(r().tg,r().b);for(let k=0;k<=80;k++){const x=-PI+3*PI*k/80;if(Math.abs(f(x)-g(x))>1e-6)return false}return true}
+  function set(k,v){if(phase!=='s')return;p[k]=v;moves++;upd();o.draw();if(same()){phase='done';pts+=8.33;sfx('win');fb($('fb'),true,`🎯 Sinyal kilitlendi! <b>${fstr(p,r().b)}</b><br>${r().ex}`);r().sl.forEach(k2=>$('s_'+k2).disabled=true);$('nx').hidden=false;pills([`🎛️ ${i+1}/${R.length}`,`🏅 ${Math.round(pts)} puan`]);o.draw()}}
+  function draw(o){const tg=r().tg,yr=Math.max(3,Math.abs(tg.k)+Math.abs(tg.s)+1);
+    const fns=[{f:B[r().b],col:'#c3cada',w:1.5,dash:[2,3]},{f:fn(tg,r().b),col:'#ff9f1c',w:5,dash:[10,7]}];if(phase!=='q')fns.push({f:fn(p,r().b),col:phase==='done'?'#12a150':'#2f6fed',w:3.2});
+    const G=drawGraph(o,{x0:-PI,x1:2*PI,y0:-yr,y1:yr,xt:PI/6,xl:PI/2,yt:1,fns,hlines:phase!=='q'?[{y:p.s,col:'#7c3aed',dash:[3,5],w:1}]:[]});
+    txt(o.c,'gri: y = '+r().b+' x',G.L+8,22,'#9aa3b8','700 12px system-ui,sans-serif','left')}
+  $('nx').onclick=()=>{if(phase!=='done')return;i++;if(i>=R.length)done(pts);else load()};
+  say('Uzaydan bozuk sinyaller geliyor! Her sinyal <b>f(x) = k · f(mx + r) + s</b> biçiminde. Önce hedef grafiği oku, sonra kaydırıcılarla kendi dalganı hedefe oturt. Her parametrenin grafiği nasıl değiştirdiğini izle.');
+  window.__G={R,get i(){return i},get phase(){return phase},set,pick:k=>$('mq').querySelectorAll('.opt')[k].click(),next:()=>$('nx').click(),get pts(){return pts}};
+  load()}
+
+/* ================= GÖREV 6 · KİMLİK KARTI ================= */
+function gCard(root,done){
+  const PAR=['Tek','Çift','Ne tek ne çift'];
+  const C=[
+    {f:x=>3*Math.sin(x),s:'f(x) = 3 · sin x',yr:4,F:[['Görüntü kümesi',['[−3, 3]','[−1, 1]','[0, 3]','ℝ'],0,'sin x ∈ [−1, 1] → 3 · sin x ∈ [−3, 3].'],['Periyot',['π','2π','3π','6π'],1,'k periyodu değiştirmez: 2π / 1 = 2π.'],['Tek mi, çift mi?',PAR,0,'f(−x) = 3 · sin(−x) = −3 · sin x = −f(x) → <b>tek</b>: grafik orijine göre simetrik.']]},
+    {f:x=>Math.cos(2*x)+1,s:'f(x) = cos 2x + 1',yr:3,F:[['Görüntü kümesi',['[−1, 1]','[0, 2]','[1, 3]','[−1, 3]'],1,'cos 2x ∈ [−1, 1] → 1 eklenince [0, 2].'],['Periyot',['π/2','π','2π','4π'],1,'2π / 2 = π.'],['Tek mi, çift mi?',PAR,1,'cos(−2x) = cos 2x → f(−x) = f(x) → <b>çift</b>: grafik y eksenine göre simetrik.']]},
+    {f:x=>-2*Math.sin(x/2)+1,s:'f(x) = −2 · sin(x/2) + 1',yr:4,F:[['Görüntü kümesi',['[−2, 2]','[−1, 3]','[−3, 1]','[1, 3]'],1,'Genlik |−2| = 2, orta çizgi y = 1 → [1 − 2, 1 + 2] = [−1, 3].'],['Periyot',['π','2π','4π','π/2'],2,'2π / (1/2) = 4π: grafik yatayda genişlemiş.'],['Tek mi, çift mi?',PAR,2,'Ayna testinde iki grafik çakışmıyor ve f(0) = 1 ≠ 0 → <b>ne tek ne çift</b>.']]},
+    {f:x=>Math.tan(3*x),s:'f(x) = tan 3x',yr:4,F:[['Görüntü kümesi',['ℝ','[−3, 3]','[−1, 1]','(0, ∞)'],0,'tan her gerçek sayı değerini alır → ℝ.'],['Periyot',['π/3','2π/3','π','3π'],0,'tan’ın periyodu π → π / 3.'],['Tek mi, çift mi?',PAR,0,'tan(−3x) = −tan 3x → <b>tek</b>.']]},
+    {f:x=>4*Math.cos(x),s:'f(x) = 4 · cos x',yr:5,F:[['En büyük değeri',['1','4','−4','0'],1,'cos x en fazla 1 → 4 · 1 = 4 (x = 0, 2π, …).'],['En küçük değeri',['−1','0','−4','4'],2,'cos x en az −1 → 4 · (−1) = −4 (x = π, 3π, …).'],['Tek mi, çift mi?',PAR,1,'cos(−x) = cos x → <b>çift</b>.']]},
+    {sp:1,f:Math.sin,s:'g(x) = sin x',yr:2,F:[['g: ℝ → ℝ bire bir mi?',['Evet','Hayır'],1,'Yatay doğru grafiği birçok noktada kesiyor (ör. y = 0,5) → <b>bire bir değil</b>.'],['g: ℝ → ℝ örten mi?',['Evet','Hayır'],1,'Görüntü kümesi [−1, 1]; ℝ’deki 2 gibi değerler hiç alınmıyor → <b>örten değil</b>.'],['g: [−π/2, π/2] → [−1, 1] bire bir ve örten mi?',['Evet','Hayır'],0,'Bu aralıkta sin x sürekli artan: her yatay doğru en fazla 1 kez keser (bire bir) ve [−1, 1]’in tamamı alınır (örten).']]}];
+  const total=C.reduce((s,c)=>s+c.F.length,0);let i=0,good=0,done1=new Set(),miss=new Set(),mirror=false,hc=.5,phase='q';
+  root.innerHTML=`<div class="g2c"><div class="card"><canvas class="cv wide" id="cv"></canvas><div class="row c"><button class="btn" id="mr">🪞 Ayna testi: f(−x)’i göster</button></div><div class="hint c" id="hn"></div></div>
+  <div class="card"><div class="lab">Kimlik kartı <span id="tn"></span></div><div class="fname" id="fnm"></div><div id="fl"></div><div class="row"><button class="btn go" id="nx" hidden>Sonraki kart ▶</button></div></div></div>`;
+  const o=makeCv($('cv'),draw),c=()=>C[i];let G=null;
+  function load(){done1=new Set();miss=new Set();mirror=false;phase='q';const x=c();$('tn').textContent=`${i+1} / ${C.length}`;$('fnm').textContent=x.s;$('nx').hidden=true;
+    $('mr').hidden=!!x.sp;$('hn').innerHTML=x.sp?'Mor yatay doğruyu yukarı-aşağı sürükle: grafiği kaç noktada kesiyor? Kalın mor kısım: [−π/2, π/2] aralığı.':'Ayna testi: f(−x) grafiği f(x) ile çakışıyorsa çift; x eksenine göre ters ise tek.';
+    $('fl').innerHTML=x.F.map((f,k)=>`<div class="fld"><div class="fl">${f[0]}</div><div class="chips">${f[1].map((op,j)=>`<button class="chip" data-k="${k}" data-j="${j}">${op}</button>`).join('')}</div><div class="fx" id="fx${k}"></div></div>`).join('');
+    $('fl').querySelectorAll('.chip').forEach(b=>b.onclick=()=>pick(+b.dataset.k,+b.dataset.j,b));pills([`🪪 ${i+1}/${C.length}`,`✅ ${good}/${total}`]);$('mr').textContent='🪞 Ayna testi: f(−x)’i göster';o.draw()}
+  function pick(k,j,b){if(done1.has(k))return;const f=c().F[k];
+    if(j===f[2]){b.classList.add('right');done1.add(k);if(!miss.has(k))good++;sfx('ok');$('fx'+k).innerHTML='✅ '+f[3];$('fl').querySelectorAll(`.chip[data-k="${k}"]`).forEach(x=>x.disabled=true);
+      if(done1.size===c().F.length){phase='done';$('nx').hidden=false;sfx('win')}}
+    else{b.classList.add('wrong');b.disabled=true;miss.add(k);sfx('no');$('fx'+k).innerHTML='❌ '+(k===2&&!c().sp?'Ayna testini kullan ve tekrar dene.':'Grafiğe bak ve tekrar dene.')}
+    pills([`🪪 ${i+1}/${C.length}`,`✅ ${good}/${total}`])}
+  function cross(a,b){let n=0;const N=2000;let pv=Math.sin(a)-hc;for(let k=1;k<=N;k++){const x=a+(b-a)*k/N,v=Math.sin(x)-hc;if(pv===0||v*pv<0)n++;pv=v}return n}
+  function draw(o){const x=c(),fns=[];if(x.sp){fns.push({f:Math.sin,col:'#9db6f5',w:2.5});fns.push({f:Math.sin,col:'#7c3aed',w:5,a:-PI/2,b:PI/2})}else{fns.push({f:x.f,col:'#2f6fed',w:3});if(mirror)fns.push({f:v=>x.f(-v),col:'#ff9f1c',w:3,dash:[8,6]})}
+    G=drawGraph(o,{x0:-2*PI,x1:2*PI,y0:-x.yr,y1:x.yr,xt:PI/2,xl:PI,yt:1,fns,hlines:x.sp?[{y:hc,col:'#7c3aed',w:2.5,dash:[]}]:[],vlines:x.sp?[{x:-PI/2,col:'#c4b5fd',dash:[4,4],w:1},{x:PI/2,col:'#c4b5fd',dash:[4,4],w:1}]:[]});
+    if(x.sp){txt(o.c,`y = ${fmt(hc)} doğrusu: ekranda ${cross(-2*PI,2*PI)} kesişim · [−π/2, π/2] içinde ${cross(-PI/2,PI/2)} kesişim`,o.w/2,22,'#5b21b6','800 13px system-ui,sans-serif')}
+    else{txt(o.c,'mavi: f(x)'+(mirror?' · turuncu: f(−x)':''),G.L+8,22,'#59627a','700 12px system-ui,sans-serif','left')}}
+  drag(o.cv,(px,py,k)=>{if(!c().sp||!G||(k!=='down'&&k!=='move'))return;hc=Math.max(-1.8,Math.min(1.8,Math.round(G.iy(py)*10)/10));o.draw()});
+  $('mr').onclick=()=>{mirror=!mirror;$('mr').textContent=mirror?'🪞 Ayna testini gizle':'🪞 Ayna testi: f(−x)’i göster';o.draw()};
+  $('nx').onclick=()=>{if(phase!=='done')return;i++;if(i>=C.length)done(good/total*100);else load()};
+  say('Her fonksiyonun bir kimlik kartı var: <b>görüntü kümesi</b>, <b>periyot</b>, <b>tek/çift</b>… Grafiği incele ve kartı doldur. Yanlış seçim hakkını yakar ama sonra yine doğruyu bulman gerekir. İlk seferde doğru bulduğun her bilgi puan getirir.');
+  window.__G={C,get i(){return i},pick:(k,j)=>pick(k,j,$('fl').querySelector(`.chip[data-k="${k}"][data-j="${j}"]`)),next:()=>$('nx').click(),get good(){return good}};
+  load()}
+
+/* ================= GÖREV 7 · KESİŞİM AVCISI ================= */
+function gSolve(root,done){
+  const E=[
+    {t:'sin x = 1/2',g:Math.sin,h:()=>.5,gl:'y = sin x',hl:'y = 1/2',y:[-1.6,1.6],R:[PI/6,5*PI/6],st:['sin x = 1/2 → referans açı π/6 (30°).','sin pozitif → I. ve II. bölge.','x = π/6 ve x = π − π/6 = 5π/6.']},
+    {t:'cos x = −√3/2',g:Math.cos,h:()=>-Math.sqrt(3)/2,gl:'y = cos x',hl:'y = −√3/2',y:[-1.6,1.6],R:[5*PI/6,7*PI/6],st:['cos x = √3/2 olsaydı referans açı π/6 olurdu.','cos negatif → II. ve III. bölge.','x = π − π/6 = 5π/6 ve x = π + π/6 = 7π/6.']},
+    {t:'tan x = 1',g:Math.tan,h:()=>1,gl:'y = tan x',hl:'y = 1',y:[-3,3],R:[PI/4,5*PI/4],st:['tan x = 1 → ilk çözüm x = π/4.','tan’ın periyodu π → sonraki çözüm π/4 + π = 5π/4.','[0, 2π) içinde 2 çözüm var.']},
+    {t:'2 · sin x + 1 = 0',g:x=>2*Math.sin(x)+1,h:()=>0,gl:'y = 2 · sin x + 1',hl:'y = 0',y:[-1.6,3.6],R:[7*PI/6,11*PI/6],st:['Düzenle: 2 · sin x = −1 → sin x = −1/2.','Referans π/6; sin negatif → III. ve IV. bölge.','x = π + π/6 = 7π/6 ve x = 2π − π/6 = 11π/6.']},
+    {t:'sin 2x = 0',g:x=>Math.sin(2*x),h:()=>0,gl:'y = sin 2x',hl:'y = 0',y:[-1.6,1.6],R:[0,PI/2,PI,3*PI/2],x2:1,st:['sin u = 0 → u = kπ (k tam sayı).','2x = kπ → x = kπ/2.','[0, 2π) içinde: 0, π/2, π, 3π/2. Dikkat: 2π aralığa <b>dahil değil</b>!']},
+    {t:'sin(x − π/6) = cos x',g:x=>Math.sin(x-PI/6),h:Math.cos,gl:'y = sin(x − π/6)',hl:'y = cos x',y:[-1.6,1.6],R:[PI/3,4*PI/3],st:['cos x’i sinüse çevir: cos x = sin(π/2 − x).','sin(x − π/6) = sin(π/2 − x) → x − π/6 = π/2 − x + 2kπ → 2x = 2π/3 + 2kπ → x = π/3 + kπ.','Diğer durum x − π/6 = π − (π/2 − x) + 2kπ çözüm vermez (−π/6 = π/2 + 2kπ olamaz).','[0, 2π) içinde x = π/3 ve x = 4π/3.']},
+    {t:'cos x = sin x',g:Math.cos,h:Math.sin,gl:'y = cos x',hl:'y = sin x',y:[-1.6,1.6],R:[PI/4,5*PI/4],st:['cos x = 0 olan yerler çözüm olamaz (o zaman sin x = ±1 olur).','İki tarafı cos x’e böl: tan x = 1.','x = π/4 ve x = 5π/4.']}];
+  const W=100/E.length;let i=0,pts=0,found=[],wrong=0,taps=[],phase='q',sh=0,G=null;
+  root.innerHTML=`<div class="g2c"><div class="card"><canvas class="cv wide" id="cv"></canvas><div class="hint c">İki grafiğin <b>kesiştiği noktalara</b> dokun. Aralık: <b>[0, 2π)</b> → 0 dahil, 2π dahil değil.</div></div>
+  <div class="card"><div class="lab">Denklem <span id="tn"></span></div><div class="fname" id="eq"></div><div class="mut">Bulunan çözümler:</div><div class="found" id="fd"></div>
+  <div class="row"><button class="btn" id="hs">💡 Strateji (adım adım)</button><button class="btn pri" id="al">✅ Hepsini buldum</button></div><ol class="steps" id="sts"></ol><div class="fb" id="fb"></div><div class="row"><button class="btn go" id="nx" hidden>Sonraki denklem ▶</button></div></div></div>`;
+  const o=makeCv($('cv'),draw),e=()=>E[i];
+  function load(){found=[];wrong=0;taps=[];phase='q';sh=0;$('tn').textContent=`${i+1} / ${E.length}`;$('eq').textContent=e().t+'   ,  x ∈ [0, 2π)';$('fd').innerHTML='';$('sts').innerHTML='';fb($('fb'),'','');$('nx').hidden=true;$('al').disabled=false;$('hs').disabled=false;pills([`🎯 ${i+1}/${E.length}`,`🏅 ${Math.round(pts)} puan`]);o.draw()}
+  function showF(){$('fd').innerHTML=[...found].sort((a,b)=>a-b).map(k=>`<span>x = ${piL(e().R[k])}</span>`).join('')}
+  function draw(o){const x=e(),pp=[];found.forEach(k=>{const r=x.R[k];pp.push({x:r,y:x.g(r),r:8,fill:'#12a150',col:'#fff',lab:piL(r),dy:-18})});
+    if(phase==='done')x.R.forEach((r,k)=>{if(!found.includes(k))pp.push({x:r,y:x.g(r),r:8,fill:'#ff9f1c',col:'#fff',lab:piL(r),dy:-18})});
+    G=drawGraph(o,{x0:-.25,x1:2*PI+.25,y0:x.y[0],y1:x.y[1],xt:PI/6,xl:PI/2,yt:x.y[1]>2?1:.5,ylab:v=>Math.abs(v*2-Math.round(v*2))<1e-9&&(x.y[1]<=2||Number.isInteger(v))?fmt(v):'',
+      fns:[{f:x.g,col:'#2f6fed',w:3},{f:x.h,col:'#e5484d',w:3}],vlines:[{x:2*PI,col:'#e5484d',dash:[4,4],w:1.3},{x:0,col:'#12a150',dash:[4,4],w:1}],pts:pp});
+    txt(o.c,'0 dahil',G.X(0)+5,o.h-G.B-28,'#12a150','800 12px system-ui,sans-serif','left');txt(o.c,'2π dahil değil',G.X(2*PI)-5,o.h-G.B-28,'#e5484d','800 12px system-ui,sans-serif','right');
+    txt(o.c,x.gl,G.X(0)+12,24,'#2f6fed','800 14px system-ui,sans-serif','left');txt(o.c,x.hl,G.X(0)+12,42,'#e5484d','800 14px system-ui,sans-serif','left');
+    taps.forEach(t=>{o.c.strokeStyle='#e5484d';o.c.lineWidth=3;o.c.beginPath();o.c.moveTo(t[0]-7,t[1]-7);o.c.lineTo(t[0]+7,t[1]+7);o.c.moveTo(t[0]+7,t[1]-7);o.c.lineTo(t[0]-7,t[1]+7);o.c.stroke()})}
+  function tap(px,py){if(phase!=='q'||!G)return;const x=e();let hit=-1,bd=26;x.R.forEach((r,k)=>{const d=Math.hypot(G.X(r)-px,G.Y(x.g(r))-py);if(d<bd){bd=d;hit=k}});
+    if(hit>=0){if(found.includes(hit))return;found.push(hit);sfx('ok');showF();fb($('fb'),true,`🎯 Buldun: x = ${piL(x.R[hit])}. Kontrol: sol taraf = ${fmt(x.g(x.R[hit]),3)}, sağ taraf = ${fmt(x.h(x.R[hit]),3)} ✔`);o.draw();if(found.length===x.R.length)finish(true);return}
+    if(x.x2&&Math.hypot(G.X(2*PI)-px,G.Y(0)-py)<26){wrong++;sfx('no');taps.push([px,py]);fb($('fb'),false,'Dikkat! x = 2π’de grafikler kesişiyor ama aralık [0, 2π): <b>2π dahil değil</b>.');o.draw();return}
+    wrong++;sfx('no');taps.push([px,py]);fb($('fb'),false,'Orada kesişim yok. Mavi ve kırmızı grafiğin tam buluştuğu noktaya dokun.');o.draw()}
+  function finish(all){phase='done';const x=e(),sc=W*(found.length/x.R.length)*Math.max(0,1-.25*wrong);pts+=sc;$('al').disabled=true;
+    fb($('fb'),all&&!wrong?true:all?'info':false,`${all?'🏆 Tüm çözümler bulundu!':'Eksik kalanlar turuncu ile gösterildi.'} Çözüm kümesi: <b>Ç = {${x.R.map(r=>piL(r)).join(', ')}}</b>${wrong?` · Yanlış dokunuş: ${wrong}`:''} · +${Math.round(sc)} puan`);
+    if(!$('sts').children.length)$('sts').innerHTML=x.st.map(s=>`<li>${s}</li>`).join('');$('hs').disabled=true;$('nx').hidden=false;pills([`🎯 ${i+1}/${E.length}`,`🏅 ${Math.round(pts)} puan`]);o.draw()}
+  $('hs').onclick=()=>{const x=e();if(sh<x.st.length){$('sts').insertAdjacentHTML('beforeend',`<li>${x.st[sh]}</li>`);sh++;HINT()}if(sh>=x.st.length)$('hs').disabled=true};
+  $('al').onclick=()=>{if(phase!=='q')return;if(found.length<e().R.length){sfx('no');finish(false)}};
+  $('nx').onclick=()=>{if(phase!=='done')return;i++;if(i>=E.length)done(pts);else load()};
+  drag(o.cv,(px,py,k)=>{if(k==='down')tap(px,py)});
+  say('Son aşamaya yaklaştın! Bir denklemin çözümleri, iki grafiğin <b>kesişim noktalarının x değerleridir</b>. Kaç çözüm olduğunu sana söylemeyeceğiz: hepsini bulduğuna emin olunca “Hepsini buldum” de. Yanlış dokunuşlar puan kaybettirir. Strateji ipuçları puan düşürmez.');
+  window.__G={E,get i(){return i},get phase(){return phase},tapRoot:k=>{const x=e();tap(G.X(x.R[k]),G.Y(x.g(x.R[k])))},tapXY:tap,all:()=>$('al').click(),next:()=>$('nx').click(),get pts(){return pts}};
+  load()}
+
+/* ================= GÖREV 8 · DÖNME DOLAP (FİNAL) ================= */
+function gWheel(root,done){
+  const H=t=>22-20*Math.cos(PI*t/4),MS=[PI/8,PI/4,PI/2,PI],ML=['π/8','π/4','π/2','π'];
+  let pts=0,phase='A',qa=0,tt=0,last=performance.now(),p={k:10,mi:2,s:10},o1,o2;
+  root.innerHTML=`<div class="g2c even"><div class="card"><canvas class="cv sq" id="cw" style="max-height:460px"></canvas><div class="read c" id="tr"></div></div>
+  <div class="card"><canvas class="cv wide2" id="cg"></canvas><div id="pan"></div><div class="fb" id="fb"></div><div class="row"><button class="btn go" id="nx" hidden>Görevi bitir 🏁</button></div></div></div>`;
+  const QA=[['Kabinin yerden <b>en yüksek</b> konumu kaç metre?',['40 m','42 m','44 m','22 m'],1,'Merkez 22 m + yarıçap 20 m = <b>42 m</b>. Bu, fonksiyonun en büyük değeri.'],
+    ['Kabinin yerden <b>en alçak</b> konumu kaç metre?',['0 m','2 m','20 m','22 m'],1,'Merkez 22 m − yarıçap 20 m = <b>2 m</b>. Bu, fonksiyonun en küçük değeri.'],
+    ['Hareketin <b>periyodu</b> nedir?',['4 dakika','8 dakika','16 dakika','2π dakika'],1,'Bir tam tur 8 dakika → kabin her 8 dakikada aynı yere döner: periyot <b>8 dk</b>.']];
+  function panA(){mcq($('pan'),`<span class="tag">Aşama 1 · ${qa+1}/3</span> ${QA[qa][0]}`,QA[qa][1],QA[qa][2],QA[qa][3],f=>{pts+=15*f;pills2();later(()=>{qa++;if(qa<3)panA();else panB()},1300)})}
+  function panB(){phase='B';fb($('fb'),'','');$('pan').innerHTML=`<div class="q"><span class="tag">Aşama 2</span> Modeli kur: <b>h(t) = k · cos(m · t) + s</b>. Mavi eğri, kabinden alınan ölçümlerin (noktaların) hepsinden geçmeli.</div>
+      <div class="slrow"><span>k (−25…25)</span><input type="range" id="wk" min="-25" max="25" step="5" value="${p.k}"><b id="vk"></b></div>
+      <div class="slrow"><span>s (0…40)</span><input type="range" id="ws" min="0" max="40" step="2" value="${p.s}"><b id="vs"></b></div>
+      <div class="fl" style="font-weight:800;margin-top:6px">m</div><div class="mbtns">${ML.map((l,j)=>`<button class="chip${j===p.mi?' on':''}" data-j="${j}">${l}</button>`).join('')}</div>
+      <div class="formula" id="wf"></div><div class="hint">İpucu: s = merkezin yüksekliği · |k| = yarıçap · m = 2π / periyot. Kabin <b>en alttan</b> başlıyor: k’nin işaretini düşün!</div>`;
+    const sv=()=>{$('vk').textContent=p.k;$('vs').textContent=p.s;$('wf').textContent=`h(t) = ${p.k} · cos(${ML[p.mi]} · t) + ${p.s}`};sv();
+    $('wk').oninput=()=>{setP('k',+$('wk').value);sv()};$('ws').oninput=()=>{setP('s',+$('ws').value);sv()};
+    $('pan').querySelectorAll('.mbtns .chip').forEach(b=>b.onclick=()=>{$('pan').querySelectorAll('.mbtns .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');setP('mi',+b.dataset.j);sv()});pills2()}
+  function setP(k,v){if(phase!=='B')return;p[k]=v;if(p.k===-20&&p.mi===1&&p.s===22){phase='B2';pts+=25;sfx('win');fb($('fb'),true,'🎯 Model doğru: <b>h(t) = −20 · cos(π/4 · t) + 22</b>. k negatif çünkü kabin en alttan başlıyor (cos 0 = 1 olduğundan −20 · 1 + 22 = 2 m). m = 2π / 8 = π/4.');$('pan').querySelectorAll('input,button').forEach(x=>x.disabled=true);pills2();later(panC,2200)}}
+  function panC(){phase='C';$('pan').innerHTML='<div class="formula">✔ Model: h(t) = −20 · cos(π/4 · t) + 22</div>';fb($('fb'),'','');const box=document.createElement('div');$('pan').appendChild(box);
+    mcq(box,'<span class="tag">Aşama 3</span> İlk turda (0 ≤ t &lt; 8) kabin hangi anlarda yerden <b>32 m</b> yüksekte olur?',['t = 8/3 dk ve t = 16/3 dk','t = 2 dk ve t = 6 dk','t = 4/3 dk ve t = 20/3 dk','yalnızca t = 4 dk'],0,
+      'Denklem: −20 · cos(πt/4) + 22 = 32 → cos(πt/4) = −1/2 → πt/4 = 2π/3 veya 4π/3 → <b>t = 8/3 ≈ 2,67 dk</b> ve <b>t = 16/3 ≈ 5,33 dk</b>. Grafikte y = 32 doğrusunun kesişimlerine bak!',
+      f=>{pts+=30*f;phase='end';pills2();$('nx').hidden=false;o2.draw()},'İpucu: −20 · cos(πt/4) + 22 = 32 denklemini cos(πt/4) = ? biçimine getir.')}
+  function pills2(){pills([`🎡 Aşama ${phase==='A'?1:phase.startsWith('B')?2:3}/3`,`🏅 ${Math.round(pts)} puan`])}
+  function dW(o){const {c,w,h}=o,sc=(h-30)/46,gy=h-15,cx=w/2,cy=gy-22*sc,R=20*sc;c.fillStyle='#eaf4ff';c.fillRect(0,0,w,h);c.fillStyle='#bfe3c6';c.fillRect(0,gy,w,h-gy);
+    for(let m=0;m<=40;m+=10){const y=gy-m*sc;seg(c,14,y,26,y,'#59627a',1.5);txt(c,m+' m',30,y,'#59627a','600 11px system-ui,sans-serif','left')}seg(c,20,gy,20,gy-44*sc,'#59627a',1.5);
+    seg(c,cx,cy,cx-R*.75,gy,'#59627a',5);seg(c,cx,cy,cx+R*.75,gy,'#59627a',5);
+    c.strokeStyle='#7c8db5';c.lineWidth=3;c.beginPath();c.arc(cx,cy,R,0,2*PI);c.stroke();
+    const base=-PI/2+PI*tt/4;for(let k=0;k<8;k++){const a=base+k*PI/4,x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);seg(c,cx,cy,x,y,'#b4c0db',1.5);c.fillStyle=k===0?'#e5484d':'#ffd166';c.strokeStyle='#1e2440';c.lineWidth=1.5;c.beginPath();c.roundRect?c.roundRect(x-9,y-6,18,16,4):c.rect(x-9,y-6,18,16);c.fill();c.stroke()}
+    dot(c,cx,cy,6,'#1e2440');const a0=base,kx=cx+R*Math.cos(a0),ky=cy-R*Math.sin(a0);seg(c,kx+12,ky,w-20,ky,'#e5484d',1.2,[4,4]);txt(c,fmt(H(tt),1)+' m',w-20,ky-10,'#e5484d','800 13px system-ui,sans-serif','right');wm(c,w,h)}
+  function dG(o){const fns=[{f:H,col:'#ff9f1c',w:1.2,alpha:.0}];if(phase!=='A')fns.push({f:t=>p.k*Math.cos(MS[p.mi]*t)+p.s,col:phase==='B'?'#2f6fed':'#12a150',w:3});
+    const pp=[];for(let t=0;t<=16;t++)pp.push({x:t,y:H(t),r:4.5,fill:'#e5484d',col:'#fff',lw:1.5});pp.push({x:tt,y:H(tt),r:7,fill:'#e5484d',col:'#1e2440',lw:2});
+    const hl=phase==='end'?[{y:32,col:'#7c3aed',w:2,dash:[6,4]}]:[];if(phase==='end')[8/3,16/3].forEach(t=>pp.push({x:t,y:32,r:7,fill:'#7c3aed',col:'#fff',lab:'t = '+fmt(t),dy:-16}));
+    const G=drawGraph(o,{x0:0,x1:16,y0:0,y1:46,xt:1,xl:2,xlab:v=>v+'',yt:5,ylab:v=>v%10===0?v+'':'',fns,hlines:hl,pts:pp});txt(o.c,'h (m)',G.L+6,20,'#59627a','800 12px system-ui,sans-serif','left');txt(o.c,'t (dk) →',o.w-16,G.Y(0)-30,'#59627a','800 12px system-ui,sans-serif','right')}
+  o1=makeCv($('cw'),dW);o2=makeCv($('cg'),dG);
+  loop(now=>{const dt=Math.min(.1,(now-last)/1000);last=now;tt=(tt+dt*1.6)%16;o1.draw();o2.draw();$('tr').innerHTML=`t = <b>${fmt(tt,1)} dk</b> · h = <b>${fmt(H(tt),1)} m</b>`});
+  $('nx').onclick=()=>{if(phase==='end')done(pts)};
+  say('<b>FİNAL GÖREVİ!</b> Lunaparktaki dönme dolabın yarıçapı <b>20 m</b>, merkezi yerden <b>22 m</b> yüksekte ve bir turu <b>8 dakika</b> sürüyor. Kırmızı kabin en alttan başlıyor. Önce hareketi incele, sonra modelini kur ve son olarak bir denklem çöz!');
+  window.__G={get phase(){return phase},pick:k=>[...$('pan').querySelectorAll('.opts')].pop().querySelectorAll('.opt')[k].click(),setP,next:()=>$('nx').click(),get pts(){return pts}};
+  panA();pills2()}
+
+/* ================= ÇERÇEVE ================= */
+const GAMES=[
+  {id:'g1',name:'Radar Kilidi',icon:'📡',kaz:'Yönlü açı · derece–radyan · esas ölçü',code:'MAT.11.3.1',run:gRadar,brief:['Açı, başlangıç kolu (pozitif x ekseni) etrafında döner. <b>Saatin tersi yönü pozitif (+)</b>, saat yönü negatiftir (−).','<b>π radyan = 180°</b>. Örneğin π/3 = 60°, 3π/4 = 135°, 7π/6 = 210°.','Bir tam tur 360° = 2π. Negatif ya da 360°’den büyük açıların <b>esas ölçüsü</b> [0°, 360°) içindeki karşılığıdır: 405° = 360° + 45° → esas ölçü 45°.']},
+  {id:'g2',name:'Gölge Avcısı',icon:'🔦',kaz:'Birim çember: cos θ = x, sin θ = y',code:'MAT.11.3.1',run:gShadow,brief:['Birim çember: merkezi orijin, yarıçapı 1 olan çember.','Çember üzerindeki P(x, y) noktası için <b>cos θ = x</b>, <b>sin θ = y</b>. Bu yüzden ikisi de [−1, 1] arasındadır.','tan θ = sin θ / cos θ ve cot θ = cos θ / sin θ.','Referans açıyı bul, sonra işaretlere göre bölgeyi seç. Örnek: sin θ = 1/2 → θ = 30° ya da 150°.']},
+  {id:'g3',name:'Bölge Kalesi',icon:'🏰',kaz:'Bölgelere göre işaretler',code:'MAT.11.3.1',run:gSign,brief:['I. bölge (0°–90°): <b>hepsi</b> pozitif.','II. bölge (90°–180°): yalnızca <b>sin</b> pozitif.','III. bölge (180°–270°): yalnızca <b>tan ve cot</b> pozitif.','IV. bölge (270°–360°): yalnızca <b>cos</b> pozitif. Akılda tut: “Hepsi – Sin – Tan – Cos”.','Önce esas ölçüyü bul, sonra bölgeye bak.']},
+  {id:'g4',name:'Dalga Gözlemcisi',icon:'🔭',kaz:'Artan/azalan · sıfırlar · en küçük değer · asimptot · periyot',code:'MAT.11.3.1',run:gWatch,brief:['sin ve cos grafikleri dalga şeklindedir; değerleri [−1, 1] arasında, periyotları 2π’dir.','tan ve cot’un periyodu π’dir. Tanımsız oldukları yerlerde grafik kopar (<b>asimptot</b>).','Grafik soldan sağa yükseliyorsa fonksiyon <b>artan</b>, alçalıyorsa <b>azalan</b>dır.','Grafiğin x eksenini kestiği yerler fonksiyonun <b>sıfırları</b>dır.']},
+  {id:'g5',name:'Dalga Eşleştir',icon:'🎛️',kaz:'f(x) = k · f(mx + r) + s dönüşümleri',code:'MAT.11.3.1',run:gMatch,brief:['<b>k</b>: grafiği dikeyde uzatır (genlik |k|). k negatifse grafik x eksenine göre ters döner.','<b>m</b>: periyodu değiştirir: sin ve cos için T = 2π / |m|.','<b>r</b>: grafiği yatayda kaydırır (sin(x − π/3): π/3 sağa). <b>s</b>: grafiği yukarı/aşağı kaydırır.','Görüntü kümesi: [s − |k|, s + |k|].']},
+  {id:'g6',name:'Kimlik Kartı',icon:'🪪',kaz:'Görüntü kümesi · periyot · tek/çift · bire bir/örten',code:'MAT.11.3.1',run:gCard,brief:['<b>Görüntü kümesi</b>: fonksiyonun aldığı tüm değerler.','<b>Periyot</b>: sin, cos için 2π/|m|; tan, cot için π/|m|.','<b>Tek</b>: f(−x) = −f(x), grafik orijine göre simetrik. <b>Çift</b>: f(−x) = f(x), grafik y eksenine göre simetrik.','<b>Bire bir</b>: her yatay doğru grafiği en fazla 1 kez keser. <b>Örten</b>: değer kümesindeki her değer alınır.']},
+  {id:'g7',name:'Kesişim Avcısı',icon:'🎯',kaz:'Trigonometrik denklemler: g(x) = 0 ve g(x) = h(x)',code:'MAT.11.3.2',run:gSolve,brief:['Bir denklemin çözümleri, iki grafiğin <b>kesişim noktalarının x değerleri</b>dir.','Önce denklemi sin x = a, cos x = a ya da tan x = a biçimine getir.','Referans açıyı bul, işarete göre bölgeleri seç. tan için periyot π’yi kullan.','Aralığa dikkat: [0, 2π) → 0 dahil, 2π dahil değil.']},
+  {id:'g8',name:'Dönme Dolap',icon:'🎡',kaz:'FİNAL: gerçek hayat modeli ve denklem',code:'MAT.11.3.1 · 11.3.2',run:gWheel,final:1,brief:['Dönme dolabın yarıçapı 20 m, merkezi yerden 22 m yüksekte, bir turu 8 dakika sürüyor.','Kabinin yüksekliği periyodik bir fonksiyondur: h(t) = k · cos(m · t) + s.','s = merkez yüksekliği, |k| = yarıçap, m = 2π / periyot.','Son adımda bir denklem çözerek kabinin belirli bir yüksekliğe ne zaman çıktığını bulacaksın.']}];
+let CURI=-1,T0=0,HINTS=0;
+function HINT(){HINTS++}
+function stars(p){return p>=85?3:p>=60?2:1}
+function totals(){const r=P()?P().res:{};let pt=0,st=0,n=0;GAMES.forEach(g=>{const x=r[g.id];if(x){pt+=x.pts;st+=x.stars;n++}});return {pt,st,n}}
+function unlocked(i){return DB.all||i===0||!!(P()&&P().res[GAMES[i-1].id])}
+function hud(){const p=P(),t=totals();$('hAg').textContent='🕵️ '+(p?p.n.split(' ')[0]:'—');$('hPt').textContent='🎯 '+t.pt;$('hSt').textContent=`⭐ ${t.st}/24`;$('bSnd').textContent=DB.mute?'🔇':'🔊';$('bMap').style.display=$('bRep').style.display=p?'':'none'}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0)}
+function go(h){if(location.hash==='#'+h||(!h&&location.hash.length<=1))route();else location.hash=h}
+function closeM(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
+function route(){stopAll();closeM();hud();const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='ogretmen'){show('vTeach');teachInit();return}
+  if(!P()){show('vLogin');loginInit();return}
+  if(h==='rapor'){show('vRep');repInit();return}
+  const m=h.match(/^g([1-8])$/);if(m){const i=+m[1]-1;if(!unlocked(i)){toast('🔒 Önce önceki görevi tamamla');location.replace('#harita');return}show('vPlay');play(i);return}
+  show('vMap');mapInit()}
+function ogBox(){const o=DB.og;if(!o||(!o.w&&!o.e))return '';return `<div class="fb info">📨 Raporun <b>${o.w?'WhatsApp':''}${o.w&&o.e?' / ':''}${o.e?'e-posta':''}</b> ile öğretmenine gidecek.${o.o?'<br>📌 '+esc(o.o):''}</div>`}
+function loginInit(){$('lgOg').innerHTML=ogBox();fb($('lgFb'),'','');const ks=Object.keys(DB.prof);
+  $('lgOld').innerHTML=ks.length?`<div class="hint" style="margin-top:14px">Bu cihazda kayıtlı ajanlar (devam etmek için dokun):</div><div class="agents">${ks.map((k,j)=>{const p=DB.prof[k];return `<button class="chip" data-j="${j}">🕵️ ${esc(p.n)} · ${esc(p.c)}</button>`}).join('')}</div>`:'';
+  $('lgOld').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{DB.cur=ks[+b.dataset.j];save();go('harita')})}
+$('lgGo').onclick=()=>{const n=$('lgN').value.trim().replace(/\s+/g,' '),c=$('lgC').value.trim().toUpperCase(),no=$('lgNo').value.trim();
+  if(n.length<3||!c||!no){fb($('lgFb'),false,'Lütfen ad soyad, sınıf ve okul numaranı yaz. Rapor bu bilgilerle öğretmenine gidecek.');return}
+  const k=n.toLocaleLowerCase('tr')+'|'+c+'|'+no;DB.prof[k]=DB.prof[k]||{n,c,no,res:{}};DB.cur=k;save();sfx('ok');go('harita')};
+function mapInit(){const p=P(),t=totals();$('mpHi').innerHTML=`Hoş geldin Ajan <b>${esc(p.n)}</b> (${esc(p.c)}). Merkez sana <b>8 görev</b> verdi. Her görevi bitirdiğinde bir sonraki açılır. Hepsini tamamlayınca <b>görev raporunu</b> öğretmenine gönder!`;
+  $('mpBar').style.width=(t.n/8*100)+'%';$('mpTxt').innerHTML=`Tamamlanan: <b>${t.n}/8</b> · Toplam puan: <b>${t.pt}/800</b> · Yıldız: <b>${t.st}/24</b>`+(DB.og&&DB.og.o?` · 📌 ${esc(DB.og.o)}`:'');
+  $('mpGrid').innerHTML=GAMES.map((g,i)=>{const r=p.res[g.id],ul=unlocked(i);return `<div class="mis${ul?'':' lock'}${g.final?' final':''}${r?' done':''}" data-i="${i}"><div class="no">GÖREV ${i+1}${g.final?' · FİNAL':''}</div>${r?`<div class="sc">${r.pts}</div>`:''}<div class="ic">${ul?g.icon:'🔒'}</div><h3>${g.name}</h3><p>${g.kaz}</p><div class="st">${[1,2,3].map(s=>r&&r.stars>=s?'⭐':'☆').join('')}</div></div>`}).join('');
+  $('mpGrid').querySelectorAll('.mis').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;if(!unlocked(i)){toast('🔒 Önce önceki görevi tamamla');sfx('no');return}go('g'+(i+1))})}
+$('mpRep').onclick=()=>go('rapor');$('mpSw').onclick=()=>{DB.cur=null;save();go('')};
+function briefHTML(g,i){return `<div class="lab">🎖️ Görev brifingi · ${g.code}</div><h3 style="margin:6px 0 2px;font-size:24px">${g.icon} Görev ${i+1}: ${g.name}</h3><p class="mut" style="margin:0 0 8px">${g.kaz}</p><ul>${g.brief.map(b=>`<li style="margin:7px 0;line-height:1.5">${b}</li>`).join('')}</ul>`}
+function play(i){CURI=i;const g=GAMES[i];$('pTitle').innerHTML=`${g.icon} Görev ${i+1}: ${g.name}`;pills([]);say('Önce brifingi oku: bu görevde ihtiyacın olan bilgiler burada. Hazır olunca göreve başla!');
+  $('stage').innerHTML=`<div class="card brief">${briefHTML(g,i)}<div class="row"><button class="btn go" id="bStart">Göreve başla ▶</button></div></div>`;
+  $('bStart').onclick=()=>{T0=Date.now();HINTS=0;$('stage').innerHTML='';g.run($('stage'),pts=>finish(i,pts))};
+  KEYH=e=>{if(e.key==='Enter'){e.preventDefault();$('bStart')&&$('bStart').click()}}}
+$('pBack').onclick=()=>go('harita');$('pBrief').onclick=()=>{if(CURI<0)return;$('mbB').innerHTML=briefHTML(GAMES[CURI],CURI);$('mBrief').classList.add('on')};$('mbClose').onclick=()=>$('mBrief').classList.remove('on');
+function finish(i,pts){const g=GAMES[i];pts=Math.round(Math.max(0,Math.min(100,pts)));const st=stars(pts),secs=Math.round((Date.now()-T0)/1000),p=P(),old=p.res[g.id],plays=(old?old.plays:0)+1;
+  if(!old||pts>=old.pts)p.res[g.id]={pts,stars:st,secs,hints:HINTS,plays,d:Date.now()};else old.plays=plays;save();hud();stopAll();
+  const best=p.res[g.id];$('wSt').innerHTML=[1,2,3].map((s,k)=>`<span class="${st>=s?'':'off'}" style="animation-delay:${.15+k*.25}s">⭐</span>`).join('');
+  $('wT').textContent=st===3?'Mükemmel görev!':st===2?'Görev başarılı!':'Görev tamamlandı!';
+  $('wB').innerHTML=`<b>${g.name}</b>: <b>${pts}</b> / 100 puan · ⏱ ${Math.floor(secs/60)} dk ${secs%60} sn${best.pts>pts?`<br>En iyi puanın: <b>${best.pts}</b> (raporda en iyi puan görünür)`:''}${st<3?'<br><span class="mut">3 yıldız için 85 puan gerekiyor. İstersen tekrar oyna!</span>':''}${i===7?'<br><br>🏁 <b>Tüm görevler bitti!</b> Şimdi görev raporunu öğretmenine gönder.':''}`;
+  $('wNext').textContent=i===7?'📋 Görev raporu':'Sonraki görev ▶';$('mWin').classList.add('on');sfx('win');if(st>=2)confetti();
+  $('wAgain').onclick=()=>{closeM();go('g'+(i+1))};$('wMap').onclick=()=>go('harita');$('wNext').onclick=()=>go(i===7?'rapor':'g'+(i+2))}
+
+/* ---------- rapor ---------- */
+function payload(){const p=P();return JSON.stringify({v:1,n:p.n,c:p.c,no:p.no,t:Date.now(),r:GAMES.map(g=>{const x=p.res[g.id];return x?[x.pts,x.stars,x.secs,x.hints,x.plays]:0})})}
+function makeCode(js){return 'ATAL11-'+b64u(js)+'-'+fnv(SALT+js)}
+function dstr(t){const d=new Date(t);return d.toLocaleDateString('tr-TR')+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
+function repText(){const p=P(),js=payload(),o=JSON.parse(js),t=totals();
+  const lines=['🕵️ ATAL Matematik · Operasyon Trigon (11. sınıf trigonometri)','GÖREV RAPORU'+(t.n<8?` (kısmi: ${t.n}/8 görev)`:' (tamamlandı ✅)'),`Öğrenci: ${p.n} · ${p.c} · No ${p.no}`,`Toplam: ${t.pt}/800 puan · ⭐ ${t.st}/24 · Görev: ${t.n}/8`,''];
+  GAMES.forEach((g,k)=>{const x=o.r[k];lines.push(`${k+1}. ${g.name}: `+(x?`${x[0]} puan ${'⭐'.repeat(x[1])} (${Math.floor(x[2]/60)} dk ${x[2]%60} sn)`:'— yapılmadı'))});
+  lines.push('',`Tarih: ${dstr(o.t)}`,`Doğrulama kodu: ${makeCode(js)}`);return lines.join('\n')}
+function repInit(){const p=P(),r=p.res,t=totals();$('rpWho').innerHTML=`Ajan <b>${esc(p.n)}</b> · ${esc(p.c)} · No ${esc(p.no)}`;
+  $('rpT').innerHTML='<tr><th>Görev</th><th>Konu</th><th>Puan</th><th>Yıldız</th><th>Süre</th><th>Deneme</th></tr>'+GAMES.map((g,k)=>{const x=r[g.id];return `<tr><td>${g.icon} ${k+1}. ${g.name}</td><td class="mut">${g.kaz}</td><td><b>${x?x.pts:'—'}</b></td><td>${x?'⭐'.repeat(x.stars):''}</td><td>${x?Math.floor(x.secs/60)+' dk '+x.secs%60+' sn':''}</td><td>${x?x.plays:''}</td></tr>`}).join('');
+  $('rpSum').innerHTML=`Toplam: <b>${t.pt}/800</b> puan · ⭐ <b>${t.st}/24</b> · Tamamlanan görev: <b>${t.n}/8</b>`+(t.n<8?' <span class="mut">(Tüm görevleri bitirmeden de gönderebilirsin; rapor “kısmi” olarak işaretlenir.)</span>':' 🏆');
+  const o=DB.og||{};$('rpTo').innerHTML=(o.w||o.e)?`📨 Rapor öğretmenine gidecek: ${o.w?'WhatsApp':''}${o.w&&o.e?' ve ':''}${o.e?'e-posta ('+esc(o.e)+')':''}.`:'📨 WhatsApp düğmesine basınca kişi seçme ekranı açılır: <b>öğretmenini seç</b> ve gönder. Ya da metni kopyalayıp istediğin yerden ilet.';
+  $('rpTxt').textContent=repText();$('rpMail').disabled=false}
+$('rpWa').onclick=()=>{const o=DB.og||{};window.open(`https://wa.me/${o.w||''}?text=${encodeURIComponent(repText())}`,'_blank')};
+$('rpMail').onclick=()=>{const o=DB.og||{},p=P();location.href=`mailto:${o.e||''}?subject=${encodeURIComponent('Operasyon Trigon raporu - '+p.n+' '+p.c)}&body=${encodeURIComponent(repText())}`};
+function copyT(s){const ok=()=>toast('📋 Kopyalandı');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(ok,()=>fbk());else fbk();function fbk(){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopyalanamadı; metni elle seç')}t.remove()}}
+$('rpCopy').onclick=()=>copyT(repText());
+$('rpPng').onclick=()=>{const p=P(),t=totals(),js=payload(),code=makeCode(js),cv=document.createElement('canvas'),W=900,Hh=1100;cv.width=W;cv.height=Hh;const c=cv.getContext('2d');
+  c.fillStyle='#f6f2ff';c.fillRect(0,0,W,Hh);c.fillStyle='#1b1f45';c.fillRect(0,0,W,140);c.fillStyle='#ff9f1c';c.fillRect(40,40,110,56);txt(c,'ATAL',95,68,'#1b1f45','900 30px system-ui,sans-serif');
+  txt(c,'Operasyon Trigon · Görev Raporu',175,58,'#fff','800 32px system-ui,sans-serif','left');txt(c,'11. sınıf trigonometri · MAT.11.3.1 · MAT.11.3.2',175,98,'#ffd166','600 20px system-ui,sans-serif','left');
+  txt(c,p.n,W/2,210,'#1b1f45','900 40px system-ui,sans-serif');txt(c,`${p.c} · No ${p.no} · ${dstr(Date.now())}`,W/2,255,'#66708a','600 22px system-ui,sans-serif');
+  GAMES.forEach((g,k)=>{const x=p.res[g.id],y=320+k*72;c.fillStyle='#fff';c.fillRect(60,y-28,W-120,60);txt(c,`${g.icon} ${k+1}. ${g.name}`,85,y+2,'#1e2440','700 24px system-ui,sans-serif','left');txt(c,x?x.pts+' puan':'—',W-280,y+2,'#1e2440','800 24px system-ui,sans-serif','right');txt(c,x?'⭐'.repeat(x.stars)+'☆'.repeat(3-x.stars):'',W-90,y+2,'#1e2440','24px system-ui,sans-serif','right')});
+  txt(c,`Toplam: ${t.pt}/800 puan · ⭐ ${t.st}/24 · ${t.n}/8 görev`,W/2,920,'#c56d00','900 30px system-ui,sans-serif');
+  txt(c,'Doğrulama: …'+code.slice(-7),W/2,975,'#66708a','600 20px ui-monospace,monospace');txt(c,'Hazırlayan: ATAL Matematik',W/2,1050,'#c56d00','800 20px system-ui,sans-serif');
+  const a=document.createElement('a');a.download=('Operasyon_Trigon_'+p.n+'_'+p.c).replace(/[^\p{L}\p{N}_ -]/gu,'').replace(/\s+/g,'_')+'.png';a.href=cv.toDataURL('image/png');a.click()};
+
+/* ---------- öğretmen paneli ---------- */
+let LASTROWS=[];
+function teachInit(){const o=DB.og||{};$('tW').value=o.w||'';$('tE').value=o.e||'';$('tO').value=o.o||'';$('tU').value=DB.pub||(/^https?:/.test(location.protocol)?location.origin+location.pathname:'');$('tAll').checked=!!DB.all;fb($('tFb'),'','')}
+$('tAll').onchange=()=>{DB.all=$('tAll').checked;save();toast(DB.all?'🔓 Tüm görevler açık':'🔒 Görevler sırayla açılır')};
+function drawQR(cv,url){const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);if(typeof qrcode==='undefined'){txt(c,'Karekod yüklenemedi',160,160);return false}
+  try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),s=Math.floor(cv.width/(n+8)),off=Math.floor((cv.width-n*s)/2);c.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(off+k*s,off+r*s,s,s);return true}catch(e){txt(c,'Adres çok uzun',160,160);return false}}
+if(typeof qrcode!=='undefined'&&qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+$('tGen').onclick=()=>{const w=$('tW').value.replace(/\D/g,''),e=$('tE').value.trim(),ov=$('tO').value.trim(),u=$('tU').value.trim();
+  if(!w&&!e){fb($('tFb'),false,'WhatsApp numarası ya da e-posta adresinden en az birini yaz.');return}
+  DB.og={w,e,o:ov};DB.pub=u;save();
+  if(!/^https?:\/\//.test(u)){fb($('tFb'),'info','Bilgilerin <b>bu cihaza</b> kaydedildi. Öğrencilere karekod ve bağlantı vermek için oyunu internette yayımlayıp (ör. GitHub Pages) yayın adresini yukarıya yaz.');$('tOut').hidden=true;return}
+  const link=u.split('#')[0].split('?')[0]+'?og='+b64u(JSON.stringify({w,e,o:ov}));$('tLink').textContent=link;$('tOut').hidden=false;drawQR($('tQr'),link);fb($('tFb'),true,'Hazır! Bu bağlantıyı ya da karekodu öğrencilerle paylaş. Öğrenciler bu bağlantıdan açınca “Gönder” düğmesi raporu doğrudan sana yollar.')};
+$('tCopy').onclick=()=>copyT($('tLink').textContent);
+$('tPng').onclick=()=>{const a=document.createElement('a');a.download='Operasyon_Trigon_karekod.png';a.href=$('tQr').toDataURL('image/png');a.click()};
+function parseCodes(s){const out=[],re=/ATAL11-([A-Za-z0-9_-]+)-([0-9a-z]{7})(?![A-Za-z0-9_-])/g;let m;while((m=re.exec(s))){let js=null,ok=false;try{js=ub64(m[1]);ok=fnv(SALT+js)===m[2];js=JSON.parse(js)}catch(e){js=null}out.push({ok:ok&&!!js,d:js})}return out}
+$('tChk').onclick=()=>{const L=parseCodes($('tIn').value),map=new Map();L.forEach(x=>{if(!x.d){map.set('bad'+map.size,x);return}const k=x.ok?(x.d.n+'|'+x.d.c+'|'+x.d.no).toLocaleLowerCase('tr'):'bad'+map.size;const prev=map.get(k);if(!prev||(prev.d&&x.d.t>prev.d.t))map.set(k,x)});
+  LASTROWS=[...map.values()];if(!LASTROWS.length){$('tTab').innerHTML='<tr><td>Metinde doğrulama kodu bulunamadı.</td></tr>';$('tCsv').disabled=true;return}
+  $('tTab').innerHTML='<tr><th>Durum</th><th>Öğrenci</th><th>Sınıf</th><th>No</th><th>Görev</th><th>Toplam</th>'+GAMES.map((g,k)=>`<th title="${g.name}">G${k+1}</th>`).join('')+'<th>Tarih</th></tr>'+
+    LASTROWS.map(x=>{if(!x.d)return '<tr><td class="no-t">✖ okunamadı</td><td colspan="13"></td></tr>';const d=x.d,tot=d.r.reduce((s,v)=>s+(v?v[0]:0),0),n=d.r.filter(Boolean).length;
+      return `<tr><td class="${x.ok?'ok-t':'no-t'}">${x.ok?'✔ geçerli':'✖ değiştirilmiş'}</td><td>${esc(d.n)}</td><td>${esc(d.c)}</td><td>${esc(d.no)}</td><td>${n}/8</td><td><b>${tot}</b></td>${d.r.map(v=>`<td>${v?v[0]:'—'}</td>`).join('')}<td>${dstr(d.t)}</td></tr>`}).join('');
+  $('tCsv').disabled=false};
+$('tCsv').onclick=()=>{const rows=[['Durum','Ad Soyad','Sınıf','No','Tamamlanan','Toplam',...GAMES.map((g,k)=>`G${k+1} ${g.name}`),'Toplam yıldız','Tarih']];
+  LASTROWS.filter(x=>x.d).forEach(x=>{const d=x.d;rows.push([x.ok?'geçerli':'değiştirilmiş',d.n,d.c,d.no,d.r.filter(Boolean).length,d.r.reduce((s,v)=>s+(v?v[0]:0),0),...d.r.map(v=>v?v[0]:''),d.r.reduce((s,v)=>s+(v?v[1]:0),0),dstr(d.t)])});
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.download='Operasyon_Trigon_sonuclar.csv';a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.click()};
+
+/* ---------- başlangıç ---------- */
+try{const q=new URLSearchParams(location.search).get('og');if(q){const o=JSON.parse(ub64(q));if(o&&typeof o==='object'){DB.og={w:String(o.w||'').replace(/\D/g,'').slice(0,15),e:String(o.e||'').slice(0,80),o:String(o.o||'').slice(0,120)};save()}}}catch(e){}
+$('bMap').onclick=()=>go('harita');$('bRep').onclick=()=>go('rapor');
+$('bSnd').onclick=()=>{DB.mute=!DB.mute;save();hud()};
+$('bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id==='mBrief')m.classList.remove('on')}));
+window.addEventListener('hashchange',route);
+window.__T={DB,parseCodes,makeCode,payload,repText,GAMES,route,go};
+route();
+</script>
+</body>
+</html>
